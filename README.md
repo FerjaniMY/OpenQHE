@@ -57,6 +57,36 @@ print(decrypted.probabilities_dict())  # approximately {'00': 0.5, '11': 0.5}
 
 Run the complete example with `python examples/bell_state.py`.
 
+### Choose a protocol family and method
+
+```python
+from openqhe import QHEContext, list_protocols
+
+ctx = QHEContext(family="qotp", method="clifford")
+key = ctx.keygen(plaintext.num_qubits)
+encrypted = ctx.encrypt(plaintext, key)
+evaluated = ctx.evaluate(encrypted, computation)
+decrypted = ctx.decrypt(evaluated, ctx.update_key(key, computation))
+
+for protocol in list_protocols():
+    print(protocol.family.value, protocol.method, protocol.status.value)
+```
+
+The [literature review and family catalog](docs/qhe-families.md) distinguishes
+QOTP, deferred teleportation, classical-FHE-assisted, quantum-code-based,
+restricted-model, and continuous-variable constructions. These are SDK groupings
+of overlapping techniques, not a universal taxonomy.
+
+Only `qotp` / `clifford` is executable in the installed SDK. Other selections
+raise explicit errors: the Liang deferred experiment is `research_only`, while
+complete GT/VGT, EPR/AUX, DSS, and other catalog methods are `not_implemented`.
+Existing functional calls remain QOTP/Clifford operations.
+
+```sh
+python examples/select_protocol.py --list
+python examples/select_protocol.py --family qotp --method clifford
+```
+
 ### Supported evaluation gates
 
 | Gates | Client key update |
@@ -104,8 +134,9 @@ examples and tests intentionally use small systems.
 
 OpenQHE takes inspiration from OpenFHE's consistent cryptographic interfaces,
 scheme-specific configuration, runnable examples, and research-software practices.
-The next SDK step is a public context and capability analysis around the working
-QHE implementation, followed by distinct interfaces for non-Clifford protocols.
+The SDK now provides a public family/method context and literature catalog.
+Structured circuit analysis and distinct interfaces for non-Clifford protocols
+are next steps.
 The [blueprint](docs/sdk-blueprint.md) distinguishes proposed features from
 current capabilities. OpenQHE remains dedicated to QHE; it is an independent
 project.

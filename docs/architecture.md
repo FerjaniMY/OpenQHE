@@ -23,6 +23,27 @@ State and circuit inputs are copied, and operations return new objects. A
 returns a copy for local inspection. None of these Python objects provides
 secure memory, enforced process isolation, or safe remote serialization.
 
+## Family and method selection
+
+`QHEContext(family="qotp", method="clifford")` binds immutable public selection
+to `keygen`, `encrypt`, `evaluate`, `update_key`, and `decrypt`. It stores no
+keys or ciphertexts and delegates to the same validated functional operations.
+Client and evaluator can instantiate separate contexts with the same selection.
+
+`list_protocols(family=None)` returns immutable `ProtocolSpec` records;
+`get_protocol(family, method)` resolves one record. Each exposes `family`,
+`method`, `status`, `description`, and `references`. `ProtocolFamily` and
+`ProtocolStatus` provide string-valued enums. The
+[family review](qhe-families.md) explains the grouping and exact limitations.
+
+The family and method are required keyword arguments to the context. Unknown
+identifiers and mismatched pairs raise `ValueError`; a non-string method raises
+`TypeError`. Known research-only or unimplemented methods raise
+`UnsupportedProtocolError` at construction. There is no implicit backend or
+protocol fallback. The existing functional API has no selection parameter and
+continues to mean QOTP/Clifford. No protocol-specific cryptographic security or
+resource parameters are accepted before their implementations exist.
+
 ## Encryption and key propagation
 
 Let the two masks be a and b, indexed by qubit number. We apply X first and Z

@@ -44,12 +44,14 @@ experiments that reproduce its gate identities, before integrating it into
 the SDK. The new reference meets this criterion; the legacy QuHE routines are
 not treated as a validated implementation.
 
-## 3. Consistent SDK interface — next milestone
+## 3. Consistent SDK interface — in progress
 
-Add a public context for scheme configuration and capability analysis, starting
-with the installed QOTP/Clifford implementation. Preserve the functional API.
-Keep secret keys and private client protocol state outside the public context.
-Report unsupported operations and resource limits explicitly.
+The public `QHEContext(family="qotp", method="clifford")`, literature-backed
+method catalog, and runnable selection example are implemented. The functional
+API remains compatible and secret keys stay outside the immutable context.
+Known unavailable methods are rejected at construction. See the
+[family review](qhe-families.md) for the classification and implementation status.
+Structured circuit capability and resource analysis remains to be implemented.
 
 Acceptance criterion: an example runs from an installed wheel through the
 context interface, the existing API remains compatible, capability reports

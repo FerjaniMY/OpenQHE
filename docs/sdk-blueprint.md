@@ -9,8 +9,10 @@ through documented software interfaces. OpenFHE provides a model for the
 developer experience and research-software practices. OpenQHE is an independent
 project with its own implementation and security claims.
 
-This document describes the target design. It does not add new runtime APIs.
-The working interface is documented in [architecture.md](architecture.md).
+This document describes the target design. Updated October 22, 2026: the public
+family/method context and literature catalog are implemented; structured circuit
+analysis and non-Clifford protocol integration remain proposed. The working
+interface is documented in [architecture.md](architecture.md).
 
 ## What we learn from OpenFHE
 
@@ -62,17 +64,14 @@ additional simulators, or hardware adapters should follow demonstrated needs.
 
 ### Context and configuration
 
-A proposed `QHEContext` binds a scheme identifier, its validated parameters,
-and a simulation backend. It holds public configuration, not private keys,
-client Bell halves, or secret measurement outcomes. The first context should
-delegate to the existing QOTP implementation and preserve the functional API.
-
-This is a **proposed API sketch, not currently executable code**:
+`QHEContext` now binds explicit `family` and `method` identifiers. It holds public
+configuration, not private keys, client Bell halves, or secret measurement
+outcomes. It delegates to the existing QOTP implementation and preserves the
+functional API. Backend and construction-specific parameters will follow actual
+implementations. This selection and workflow are executable:
 
 ```python
-ctx = QHEContext(scheme="qotp_clifford", backend="statevector")
-report = ctx.analyze(circuit)
-report.require_supported()
+ctx = QHEContext(family="qotp", method="clifford")
 
 key = ctx.keygen(plaintext.num_qubits)
 encrypted = ctx.encrypt(plaintext, key)
@@ -81,7 +80,7 @@ output_key = ctx.update_key(key, circuit)  # client-side operation
 output = ctx.decrypt(evaluated, output_key)
 ```
 
-`analyze` should return structured diagnostics, supported/unsupported status,
+The proposed `analyze` method should return structured diagnostics, supported/unsupported status,
 and resource estimates with their assumptions. Unknown operations or parameters
 must produce explicit diagnostics rather than optimistic estimates. Evaluation
 must validate again; a report for one circuit cannot authorize a changed circuit.
@@ -105,7 +104,8 @@ Every scheme needs a readable capability record backed by its implementation:
 - Simulation backend, resource limits, and explicit implementation omissions.
 - Validation evidence and software maturity, recorded separately.
 
-The current catalog is:
+The runtime catalog is available through `list_protocols()` and documented in
+the [literature review](qhe-families.md). The implementation priorities are:
 
 | Construction | Location/status | Capability and boundary |
 | --- | --- | --- |
@@ -172,9 +172,9 @@ security guarantee or a practical quantum advantage.
 
 ## Delivery order
 
-1. Add a small public context and capability analysis for the working Clifford
-   implementation, with functional-API compatibility and an installed-package
-   example. This establishes the developer experience.
+1. The public family/method context, catalog, and installed-package example are
+   implemented with functional-API compatibility. Add structured circuit
+   capability analysis next.
 2. Integrate the Liang reference behind a distinct protocol interface with
    explicit client state and outcomes. Complete and validate whichever
    classical key-processing layer is claimed by that implementation.

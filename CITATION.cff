@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use OpenQHE, cite the software and the specific QHE constructions used. Record the commit or release used in your work."
+type: software
+title: "OpenQHE: A Research SDK for Quantum Homomorphic Encryption"
+authors:
+  - family-names: Ferjani
+    given-names: Mohamed Yassine
+repository-code: "https://github.com/FerjaniMY/OpenQHE"
+abstract: >-
+  A Python research SDK for quantum homomorphic encryption. The current
+  installed package implements quantum one-time-pad encryption and Clifford
+  evaluation with Qiskit statevector simulation. Separate source-only research
+  experiments investigate non-Clifford protocols.
+keywords:
+  - quantum homomorphic encryption
+  - quantum cryptography
+  - Qiskit
+  - research software

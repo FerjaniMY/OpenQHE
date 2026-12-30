@@ -12,6 +12,8 @@ from qiskit.circuit.library import (
     SdgGate,
     SGate,
     SwapGate,
+    TdgGate,
+    TGate,
     XGate,
     YGate,
     ZGate,
@@ -20,10 +22,16 @@ from qiskit.circuit.library import (
 from .errors import UnsupportedOperationError
 
 _SUPPORTED = {IGate, XGate, YGate, ZGate, HGate, SGate, SdgGate, CXGate, CZGate, SwapGate}
+_T_GATES = {TGate, TdgGate}
 
 
-def validated_circuit(circuit: QuantumCircuit, num_qubits: int) -> QuantumCircuit:
-    """Copy and check the whole circuit before any state or key is transformed."""
+def validated_circuit(
+    circuit: QuantumCircuit, num_qubits: int, *, allow_t: bool = False
+) -> QuantumCircuit:
+    """Copy and check the whole circuit before any state or key is transformed.
+
+    Only protocols that correct T gates may set allow_t.
+    """
     if not isinstance(circuit, QuantumCircuit):
         raise TypeError("circuit must be a qiskit.QuantumCircuit")
     circuit = circuit.copy()
@@ -35,14 +43,20 @@ def validated_circuit(circuit: QuantumCircuit, num_qubits: int) -> QuantumCircui
         raise UnsupportedOperationError("evaluation circuits cannot contain unbound parameters")
     if not math.isfinite(float(circuit.global_phase)):
         raise ValueError("circuit global phase must be finite")
+    allowed = _SUPPORTED | {Barrier} | (_T_GATES if allow_t else set())
     for instruction in circuit.data:
         operation = instruction.operation
         # Match Qiskit gate classes, not names: a custom gate can be named 'h'.
         operation_type = getattr(operation, "base_class", type(operation))
-        if operation_type not in _SUPPORTED | {Barrier} or operation.params:
+        if operation_type not in allowed or operation.params:
             raise UnsupportedOperationError(
                 f"Unsupported operation {operation.name!r}. Supported gates: "
-                "id, x, y, z, h, s, sdg, cx, cz, swap, barrier. "
-                "Non-Clifford gates require a separate QHE protocol."
+                f"id, x, y, z, h, s, sdg, {'t, tdg, ' if allow_t else ''}cx, cz, swap, barrier. "
+                + (
+                    "Other non-Clifford gates must be decomposed first."
+                    if allow_t
+                    else "Non-Clifford gates require a separate QHE protocol; "
+                    "see openqhe.liang for t and tdg."
+                )
             )
     return circuit

@@ -67,8 +67,19 @@ from evolving keys. Tests check input independence of the entire reduced server
 register, including stored auxiliary halves, and decoupling from an untouched
 external reference after averaging over keys. They do not establish security of
 a distributed implementation. Its joint statevector also includes client-held
-registers and must not be treated as a server message. The supported package API
-remains Clifford-only.
+registers and must not be treated as a server message.
+
+The installed `openqhe.liang` module implements the same procedure behind an
+experimental interface. Its protocol mapping has not been independently reviewed.
+Three limits apply even with ideal quantum hardware:
+
+- **Measurement outcomes are secret.** Input privacy rests on the client sending
+  nothing after the upload. A dishonest server can return its Bell half untouched;
+  the outcome distribution then depends on a key bit. A test demonstrates this.
+- **Reactions are messages.** Reporting success or failure to the server, or
+  publishing the decrypted output, is outside the privacy argument.
+- **Results are not verified.** A dishonest server can cause a wrong output
+  without detection.
 
 ## Background
 

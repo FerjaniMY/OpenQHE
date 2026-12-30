@@ -59,7 +59,12 @@ agree with evaluator validation, and the context contains only public settings.
 Scheme-dependent setup and transcripts remain explicit rather than forcing all
 protocols into a Clifford key-update signature.
 
-## 4. Validated non-Clifford SDK integration
+## 4. Validated non-Clifford SDK integration — implemented, review pending
+
+The experimental `openqhe.liang` module provides setup, evaluation, and decryption
+objects, compiled key maps, and single-trajectory sampling. It is tested against
+every branch of the research reference. The acceptance criterion below is not met
+until an independent review is recorded.
 
 Introduce a distinct scheme API and protocol transcript where needed. Test
 every branch and repeated T/T† gates on superposed and entangled inputs;

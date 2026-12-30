@@ -15,7 +15,7 @@ from .protocols import ProtocolFamily, ProtocolSpec, ProtocolStatus, get_protoco
 class QHEContext:
     """Immutable public family/method selection; never holds client secrets.
 
-    Only qotp/clifford is executable. Other catalog entries fail at construction
+    Only qotp/clifford runs through this context. Other catalog entries fail at construction
     rather than silently using the Clifford implementation. Future protocols
     with different ownership/transcript requirements need distinct interfaces.
     The existing functional API remains available for explicit QOTP operations.
@@ -27,7 +27,12 @@ class QHEContext:
     def __post_init__(self) -> None:
         protocol = get_protocol(self.family, self.method)
         if (protocol.family, protocol.method) != (ProtocolFamily.QOTP, "clifford"):
-            if protocol.status == ProtocolStatus.RESEARCH_ONLY:
+            if protocol.status == ProtocolStatus.EXPERIMENTAL:
+                reason = (
+                    "is experimental and has its own interface; use openqhe.liang. "
+                    "See docs/protocols/liang-t-gates.md"
+                )
+            elif protocol.status == ProtocolStatus.RESEARCH_ONLY:
                 reason = (
                     "is research-only; use research.liang_reference from a source checkout. "
                     "See docs/protocols/liang-t-gates.md"
@@ -36,7 +41,7 @@ class QHEContext:
                 reason = "is not implemented in the installed SDK"
             raise UnsupportedProtocolError(
                 f"{protocol.family.value}/{protocol.method} {reason}. "
-                "The executable selection is family='qotp', method='clifford'."
+                "The selection available here is family='qotp', method='clifford'."
             )
         object.__setattr__(self, "family", protocol.family)
 

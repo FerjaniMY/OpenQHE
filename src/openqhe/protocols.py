@@ -19,6 +19,7 @@ class ProtocolFamily(str, Enum):
 
 class ProtocolStatus(str, Enum):
     SUPPORTED = "supported"
+    EXPERIMENTAL = "experimental"
     RESEARCH_ONLY = "research_only"
     NOT_IMPLEMENTED = "not_implemented"
 
@@ -27,7 +28,8 @@ class ProtocolStatus(str, Enum):
 class ProtocolSpec:
     """Immutable public metadata; description concerns the named construction.
 
-    Only status=SUPPORTED denotes an installed SDK implementation. Paper security
+    SUPPORTED methods run through QHEContext. EXPERIMENTAL methods are installed
+    behind their own interface and await independent review. Paper security
     claims do not establish security of a simulator or of future implementations.
     """
 
@@ -48,6 +50,15 @@ _CATALOG = (
         "Local QOTP/Clifford statevector simulation with client Pauli-key propagation; "
         "no T gates, authentication, or secure amplitude serialization.",
         (_BJ,),
+    ),
+    ProtocolSpec(
+        ProtocolFamily.DEFERRED_TELEPORTATION,
+        "liang_deferred",
+        ProtocolStatus.EXPERIMENTAL,
+        "Bell-pair/Clifford+T simulation in openqhe.liang with sampled client "
+        "measurements and compiled VGT-style key maps; not independently reviewed, "
+        "no compactness claim. See docs/protocols/liang-t-gates.md.",
+        (_LIANG,),
     ),
     ProtocolSpec(
         ProtocolFamily.DEFERRED_TELEPORTATION,
@@ -158,7 +169,7 @@ def _family(value: ProtocolFamily | str) -> ProtocolFamily:
 
 
 def list_protocols(family: ProtocolFamily | str | None = None) -> tuple[ProtocolSpec, ...]:
-    """List supported, research-only, and unimplemented methods, optionally by family."""
+    """List cataloged methods of every status, optionally by family."""
     if family is None:
         return _CATALOG
     selected = _family(family)

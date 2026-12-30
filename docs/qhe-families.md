@@ -17,7 +17,7 @@ A method identifies a particular construction or explicitly scoped reference.
 | Family identifier | Methods | Security and functionality in the literature | Interface consequences |
 | --- | --- | --- | --- |
 | `qotp` | `clifford` | Pauli encryption and Clifford conjugation give ideal information-theoretic input privacy with fresh pads. Clifford evaluation alone is not universal QFHE [1]. | Qubit ciphertext, secret Pauli masks, public circuit, client key propagation. |
-| `deferred_teleportation` | `liang_gt`, `liang_vgt`, `liang_deferred_reference` | Liang's GT/VGT use Bell resources and deferred client measurements for Clifford+T evaluation, claiming perfect security and quasi-compactness [3]. | Private client quantum memory, returned auxiliary registers, measurement outcomes, and construction-specific classical key processing. |
+| `deferred_teleportation` | `liang_deferred`, `liang_gt`, `liang_vgt`, `liang_deferred_reference` | Liang's GT/VGT use Bell resources and deferred client measurements for Clifford+T evaluation, claiming perfect security and quasi-compactness [3]. | Private client quantum memory, returned auxiliary registers, measurement outcomes, and construction-specific classical key processing. |
 | `classical_fhe` | `bj_epr`, `bj_aux`, `dss`, `mahadev`, `brakerski` | Computational-security constructions combine quantum encryption with suitable quantum-secure classical HE/FHE. EPR and AUX have different T-complexity costs [1]; DSS supports compact polynomial-sized circuit evaluation [2]; Mahadev and Brakerski develop classical-key/client capabilities under their assumptions [4,5]. | Classical ciphertexts and evaluation keys, protocol-specific quantum gadgets or encrypted controls, security and circuit-size parameters. |
 | `quantum_codes` | `ouyang_tan_fitzsimons` | Code-based information-theoretic construction supporting circuits with a bounded, constant number of non-Clifford gates [6]. | Encoding expansion, code parameters, and a non-Clifford budget; not unrestricted universal compact QFHE. |
 | `restricted_model` | `lai_chung_iqp`, `tan_bosonic` | Lai–Chung address IQP circuits [7]. Tan et al. use commuting algebraic actions on bosonic encodings and quantify how much information is hidden [8]. Their functionality and privacy definitions differ. | Circuit/model-specific inputs and encodings; a generic qubit gate whitelist is insufficient. |
@@ -97,7 +97,8 @@ semantics. Existing `encrypt`, `evaluate`, `update_key`, `decrypt`, and
 
 | Status | Meaning |
 | --- | --- |
-| `supported` | Executable through this installed SDK: only `qotp` / `clifford`. |
+| `supported` | Executable through `QHEContext`: only `qotp` / `clifford`. |
+| `experimental` | Installed behind its own interface and awaiting independent review: `deferred_teleportation` / `liang_deferred`, in `openqhe.liang`. |
 | `research_only` | Source-checkout experiment: `deferred_teleportation` / `liang_deferred_reference`; use the separate research API. |
 | `not_implemented` | Literature/catalog entry only, including the complete Liang GT and VGT methods. |
 
@@ -113,9 +114,10 @@ method="liang_deferred_reference")` points to the research interface.
 
 The Liang reference is deliberately named separately: it replays the public
 circuit on the client and does not implement the full GT/VGT classical layer.
-Future promotion needs its own setup/evaluation/decryption types; it must not
-pretend that `update_key(key, circuit)` is sufficient for measurement-dependent
-protocols. All available execution remains a local trusted simulation, whose
+The experimental `liang_deferred` method has its own setup, evaluation, and
+decryption types, because `update_key(key, circuit)` is not sufficient for
+measurement-dependent protocols. It compiles key maps in the form VGT uses, but
+`liang_vgt` stays `not_implemented` until a reviewer confirms that mapping. All available execution remains a local trusted simulation, whose
 readable amplitude arrays do not inherit physical quantum-channel privacy.
 
 ## References

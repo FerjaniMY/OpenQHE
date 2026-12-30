@@ -110,7 +110,8 @@ the [literature review](qhe-families.md). The implementation priorities are:
 | Construction | Location/status | Capability and boundary |
 | --- | --- | --- |
 | QOTP with Clifford key propagation | Installed SDK; pre-alpha | Supported Clifford vocabulary and pure-state simulation; no authentication, circuit privacy, or physical quantum transport |
-| Liang deferred T/T-dagger procedure | Source-only research reference | Finite-corpus branch validation; client quantum memory and measurements; public-circuit replay; not a complete GT/VGT implementation |
+| Liang deferred T/T-dagger, `openqhe.liang` | Installed; experimental, independent review pending | Compiled client key maps and sampled measurements; same quantum procedure and limits as the reference; no compactness claim |
+| Liang deferred T/T-dagger reference | Source-only research reference | Finite-corpus branch validation; client quantum memory and measurements; public-circuit replay; not a complete GT/VGT implementation |
 | Broadbent-Jeffery EPR/AUX | Future comparison candidate | Requires suitable classical homomorphic encryption and construction-specific resource accounting; not implemented |
 | Dulek-Schaffner-Speelman | Longer-term research candidate | Requires its classical FHE assumptions and quantum gadgets; not implemented |
 
@@ -175,7 +176,8 @@ security guarantee or a practical quantum advantage.
 1. The public family/method context, catalog, and installed-package example are
    implemented with functional-API compatibility. Add structured circuit
    capability analysis next.
-2. Integrate the Liang reference behind a distinct protocol interface with
+2. Implemented as experimental, independent review pending: integrate the Liang
+   reference behind a distinct protocol interface with
    explicit client state and outcomes. Complete and validate whichever
    classical key-processing layer is claimed by that implementation.
 3. Establish repeatable resource reports, then compare a second published

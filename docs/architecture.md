@@ -38,7 +38,7 @@ Client and evaluator can instantiate separate contexts with the same selection.
 
 The family and method are required keyword arguments to the context. Unknown
 identifiers and mismatched pairs raise `ValueError`; a non-string method raises
-`TypeError`. Known research-only or unimplemented methods raise
+`TypeError`. Known experimental, research-only, or unimplemented methods raise
 `UnsupportedProtocolError` at construction. There is no implicit backend or
 protocol fallback. The existing functional API has no selection parameter and
 continues to mean QOTP/Clifford. No protocol-specific cryptographic security or
@@ -100,6 +100,24 @@ Dimension errors and invalid masks raise `ValueError`; wrong object types raise
 
 This is an API correctness boundary, not a sandbox for hostile Python code.
 
+## Experimental Liang interface
+
+`openqhe.liang` keeps T/T† evaluation apart from the Clifford API. See the
+[specification](protocols/liang-t-gates.md) for the protocol itself.
+
+| API | Role | Result |
+| --- | --- | --- |
+| `compile_circuit(circuit)` | Public | `EvaluationPlan`: T count, `resources`, and compiled key maps |
+| `setup(t_count)` | Trusted setup | `(ClientSetup, ServerSetup)`, one Bell pair per T/T† gate |
+| `evaluate(ciphertext, plan, server)` | Server | `EvaluatedCiphertext`; takes no key |
+| `decrypt(evaluated, client, key, seed=None)` | Client | `DecryptionResult` with `plaintext` and a private `transcript` |
+
+`key` is the original encryption key. `decrypt` samples one outcome pair per
+T/T† gate from the simulated state. Each setup object works once, and a client
+setup only opens the evaluation made with its matching server setup; violations
+raise `SetupError`, a `ValueError` subclass. Rejected calls do not spend a setup.
+These guards catch mistakes. They are not protection against hostile Python code.
+
 ## Extension boundary
 
 A future non-Clifford scheme will need its own protocol, resources, transcript,
@@ -113,4 +131,5 @@ Bell setup and key-free server operations; `decrypt_branches(evaluation, key)`
 performs client measurements and yields every conditional result. These live
 under `research`, outside the installed package. The evaluation object is a
 trusted joint simulation containing client Bell halves, not a serializable
-server ciphertext. Classical key tracking currently replays the public circuit.
+server ciphertext. Its classical key tracking replays the public circuit, which
+makes it an independent oracle for the compiled maps in `openqhe.liang`.

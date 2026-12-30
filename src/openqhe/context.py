@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector
 
+from .analysis import CircuitAnalysis, analyze_circuit
 from .core import Ciphertext, decrypt, encrypt, evaluate, update_key
 from .errors import UnsupportedProtocolError
 from .keys import QOTPKey, generate_key
@@ -44,6 +45,10 @@ class QHEContext:
     def protocol(self) -> ProtocolSpec:
         """Return the selected method's public catalog record."""
         return get_protocol(self.family, self.method)
+
+    def analyze(self, circuit: QuantumCircuit) -> CircuitAnalysis:
+        """Report support and logical costs; evaluation still validates again."""
+        return analyze_circuit(circuit, family=self.family, method=self.method)
 
     def keygen(self, num_qubits: int) -> QOTPKey:
         """Client: generate a fresh QOTP key; the context does not retain it."""

@@ -3,18 +3,21 @@
   "protocol_source": "https://arxiv.org/abs/1812.07107",
   "reproduce": "python -m research.validate_liang --output research/results/liang-validation.json",
   "environment": {
-    "python": "3.12.13",
-    "qiskit": "2.5.2",
-    "numpy": "2.5.4"
+    "python": "3.13.18",
+    "qiskit": "2.6.3",
+    "numpy": "2.6.0"
   },
   "source_sha256": {
     "research/liang_reference.py": "f81857b1001f55c4a1af35c6ed7d7f89a2256df3a0f9a4369755067f5c135255",
     "research/validate_liang.py": "af919fe390b2665653d624149e992394de660ac500b817deb2b34f5a47ea7bac",
-    "src/openqhe/__init__.py": "a6d009ccea7c22e1d4b3d912caf0fd62fdc17edac6e5caf4d4369c5814134147",
-    "src/openqhe/circuits.py": "ae08b44afb844989f1fc3059f7af7293c8203143b24dc4658258c2a77367c011",
+    "src/openqhe/__init__.py": "60e125a4f45615bef0e56216807a9d6728bc7a6401b573593c674c0aa1c9021c",
+    "src/openqhe/circuits.py": "a3a0bb5f39cfec5b09e8b18392ffa1bfe37b206b418b3554ab4a3c6b2c7e77d2",
+    "src/openqhe/context.py": "c78be63ce2da4aca15f069e65e415e75fba8b692770cb988d9d199b0c534a46c",
     "src/openqhe/core.py": "1cfd37702c30ad640ecea3a0a997bc050d819b58ba81526926c4916a88564813",
-    "src/openqhe/errors.py": "b5006d8cca6376267c1630b51b32de218a5db259748a56b63debaeb23c76aa14",
-    "src/openqhe/keys.py": "44cde4e0801614c1142d5c0e1e0b1501e1886687e9e91880b404e015885f1951"
+    "src/openqhe/errors.py": "ab7ac161e4ccc359f212e6d210abebb712f0c2037777165b15c29f4365d61eb2",
+    "src/openqhe/keys.py": "44cde4e0801614c1142d5c0e1e0b1501e1886687e9e91880b404e015885f1951",
+    "src/openqhe/liang.py": "de8015f40bda080729027d8e5157c276f6fadaa4f1f590120de44c76426c08e4",
+    "src/openqhe/protocols.py": "b2a5430d2db596e9d62b0046017bf71442b021df9b7600e02ffda3898a6d9557"
   },
   "cases": 164,
   "branches": 6560,
@@ -30,7 +33,7 @@
     "choi_with_unencrypted_reference": {
       "cases": 16,
       "branches": 64,
-      "min_fidelity": 0.9999999999999998,
+      "min_fidelity": 0.9999999999999993,
       "max_density_entry_error": 4.440892098500626e-16,
       "max_branch_probability_error": 1.6653345369377348e-16,
       "max_probability_sum_error": 6.661338147750939e-16
@@ -39,23 +42,23 @@
       "cases": 16,
       "branches": 1408,
       "min_fidelity": 0.9999999999999996,
-      "max_density_entry_error": 6.66725944282772e-16,
+      "max_density_entry_error": 5.553050522042568e-16,
       "max_branch_probability_error": 8.326672684688674e-17,
       "max_probability_sum_error": 1.5543122344752192e-15
     },
     "nonadjacent_entangled_all_keys": {
       "cases": 64,
       "branches": 4096,
-      "min_fidelity": 0.9999999999999989,
+      "min_fidelity": 0.9999999999999987,
       "max_density_entry_error": 8.32891972270472e-16,
-      "max_branch_probability_error": 3.122502256758253e-17,
-      "max_probability_sum_error": 1.3322676295501878e-15
+      "max_branch_probability_error": 2.949029909160572e-17,
+      "max_probability_sum_error": 8.881784197001252e-16
     },
     "seeded_mixed_circuits": {
       "cases": 12,
       "branches": 768,
       "min_fidelity": 0.9999999999999987,
-      "max_density_entry_error": 9.436981154476049e-16,
+      "max_density_entry_error": 8.881950730134873e-16,
       "max_branch_probability_error": 3.2959746043559335e-17,
       "max_probability_sum_error": 1.3322676295501878e-15
     }

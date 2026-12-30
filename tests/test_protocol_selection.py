@@ -73,11 +73,10 @@ def test_context_preserves_circuit_validation_and_nonmutation():
 )
 def test_unavailable_protocols_never_fall_back_to_clifford(protocol):
     assert get_protocol(protocol.family, protocol.method) is protocol
-    message = (
-        "research.liang_reference"
-        if protocol.status is ProtocolStatus.RESEARCH_ONLY
-        else ("not implemented")
-    )
+    message = {
+        ProtocolStatus.EXPERIMENTAL: "openqhe.liang",
+        ProtocolStatus.RESEARCH_ONLY: "research.liang_reference",
+    }.get(protocol.status, "not implemented")
     with pytest.raises(UnsupportedProtocolError, match=message):
         QHEContext(family=protocol.family, method=protocol.method)
 

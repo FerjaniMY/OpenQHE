@@ -7,3 +7,7 @@ class UnsupportedOperationError(ValueError):
 
 class UnsupportedProtocolError(ValueError):
     """A known protocol has no executable implementation in the installed SDK."""
+
+
+class SetupError(ValueError):
+    """Protocol setup is spent, or does not belong to this evaluation."""

@@ -9,8 +9,9 @@ simulator. It provides a tested **encrypt → evaluate → decrypt** workflow an
 keeps client keys separate from the evaluator API.
 
 **Status: research / pre-alpha.** This is not yet a fully homomorphic scheme.
-T gates, arbitrary rotations, measurements during evaluation, and hardware
-execution are not supported. Sending simulator amplitudes to a remote server
+T gates are available only through an [experimental interface](#experimental-t-gates)
+that awaits independent review. Arbitrary rotations, measurements during
+evaluation, and hardware execution are not supported. Sending simulator amplitudes to a remote server
 does not provide the privacy guarantee of transmitting an actual encrypted
 quantum state. Read the [security model](docs/security-model.md) before use.
 
@@ -77,8 +78,9 @@ QOTP, deferred teleportation, classical-FHE-assisted, quantum-code-based,
 restricted-model, and continuous-variable constructions. These are SDK groupings
 of overlapping techniques, not a universal taxonomy.
 
-Only `qotp` / `clifford` is executable in the installed SDK. Other selections
-raise explicit errors: the Liang deferred experiment is `research_only`, while
+Only `qotp` / `clifford` runs through `QHEContext`. Other selections raise
+explicit errors: `liang_deferred` is `experimental` and has its own interface,
+`openqhe.liang`; the Liang reference experiment is `research_only`; while
 complete GT/VGT, EPR/AUX, DSS, and other catalog methods are `not_implemented`.
 Existing functional calls remain QOTP/Clifford operations.
 
@@ -135,8 +137,8 @@ examples and tests intentionally use small systems.
 OpenQHE takes inspiration from OpenFHE's consistent cryptographic interfaces,
 scheme-specific configuration, runnable examples, and research-software practices.
 The SDK now provides a public family/method context and literature catalog.
-Structured circuit analysis and distinct interfaces for non-Clifford protocols
-are next steps.
+The experimental `openqhe.liang` module is the first distinct interface for a
+non-Clifford protocol. Structured circuit analysis is a next step.
 The [blueprint](docs/sdk-blueprint.md) distinguishes proposed features from
 current capabilities. OpenQHE remains dedicated to QHE; it is an independent
 project.
@@ -144,6 +146,37 @@ project.
 Software citation metadata is provided in [CITATION.cff](CITATION.cff). Also cite
 the particular protocol used and record the tested commit or release. The
 project does not yet have a published release or software DOI.
+
+## Experimental T gates
+
+`openqhe.liang` evaluates circuits with `t` and `tdg` in addition to the gates
+above, using Liang's deferred teleportation. **Its protocol mapping has not been
+independently reviewed.** It has its own interface because the final key depends
+on the client's measurement outcomes.
+
+```python
+from openqhe import encrypt, generate_key, liang
+
+circuit = QuantumCircuit(1)
+circuit.t(0)
+circuit.h(0)
+circuit.tdg(0)
+state = Statevector.from_label("+")
+
+plan = liang.compile_circuit(circuit)  # public
+client, server = liang.setup(plan.t_count)  # trusted Bell-pair setup
+key = generate_key(plan.num_qubits)  # client
+evaluated = liang.evaluate(encrypt(state, key), plan, server)  # no key
+result = liang.decrypt(evaluated, client, key)  # client measures and decrypts
+
+assert result.plaintext.equiv(state.evolve(circuit))
+```
+
+Keep `result.transcript` private: leaked outcomes can expose key bits to a
+dishonest server. Each setup works once. The simulator needs the data qubits
+plus two qubits per T gate, up to 14. Run `python examples/t_gates.py` for a
+complete example, and read the [specification](docs/protocols/liang-t-gates.md)
+for the conventions and limits.
 
 ## Non-Clifford research
 
@@ -158,8 +191,9 @@ python -m pytest tests/test_liang_reference.py
 python -m research.validate_liang --output research/results/liang-validation.json
 ```
 
-This research code is not included in the installed wheel. The supported
-`openqhe.evaluate` API still rejects T/T†. The reference requires a quantum-capable
+This research code is not included in the installed wheel; it is the test oracle
+for `openqhe.liang`. The supported `openqhe.evaluate` API still rejects T/T†.
+The reference requires a quantum-capable
 client and Bell pairs, and its client key processing replays the public circuit;
 it is not a complete GT/VGT implementation or compact fully homomorphic scheme.
 

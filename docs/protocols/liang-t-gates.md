@@ -1,8 +1,9 @@
 # T/T-dagger protocol selection and validation
 
-Status: **research reference validated on a finite ideal-simulation corpus**.
-The installed `openqhe` API remains Clifford-only. This milestone selects and
-reproduces a non-Clifford construction before designing its supported SDK API.
+Status: **experimental in the installed package; independent review pending**.
+The research reference is validated on a finite ideal-simulation corpus, and
+`openqhe.liang` is tested against every branch of it. The supported
+`openqhe.evaluate` and `QHEContext` APIs remain Clifford-only.
 
 ## Decision and alternatives
 
@@ -94,6 +95,25 @@ actual joint state onto each outcome, normalizes that conditional state, and
 removes only the measured wires. It never selects a count string from a separate
 execution and uses it to update an unrelated state.
 
+## Installed interface
+
+`openqhe.liang` runs the procedure above with these differences from the reference:
+
+- **Compiled key maps.** `compile_circuit` turns each T/T-dagger gate and the
+  Clifford gates before it into a linear map over GF(2). It selects the next
+  measurement basis and gives the next key. One more map covers the final Clifford
+  gates. This is the form of VGT's functions `g_i` and `f_i` (section 4.4).
+  Decryption needs the maps and the original key, not the circuit.
+- **One trajectory.** `decrypt` samples each outcome from the conditional state,
+  then collapses that same state before choosing the next basis.
+- **Ownership.** `ClientSetup` and `ServerSetup` stand for the two sides' Bell
+  halves. Each works once, and mismatched sides are rejected.
+
+The maps take `M * 2n * (2n + 1) + (2n)^2` bits, so client key processing does not
+grow with the number of Clifford gates. Compiling them does. This is a
+statement about this implementation; no GT/VGT compactness bound is claimed.
+See [architecture.md](../architecture.md) for the calls and errors.
+
 ## Reproduce the reference
 
 From the repository root, after installing `.[dev]`:
@@ -137,10 +157,10 @@ after modifying the reference. It contains no private key or outcome records.
 
 The recorded run contains **164 cases and 6,560 measurement branches**. The
 largest absolute density-matrix entry error is below `1e-15`, and the minimum
-fidelity is `0.9999999999999987`. These are floating-point agreement results
-for the listed corpus, not an exact-arithmetic proof. The complete repository
-suite passes **377 tests** on Python 3.10.16 / Qiskit 2.0.0 / NumPy 1.26.4
-and Python 3.12.13 / Qiskit 2.5.2 / NumPy 2.5.4.
+fidelity is above `0.99999999999999`. These are floating-point agreement results
+for the listed corpus, not an exact-arithmetic proof. `tests/test_liang.py`
+replays every one of these branches through `openqhe.liang` and compares the
+outcome probability, final key, and plaintext.
 
 The corpus covers:
 
@@ -172,6 +192,12 @@ key-independent server circuit preserves input independence of this joint
 server view. With an external reference, the key-averaged server state is
 decoupled from that reference. Measurements and intermediate keys stay private
 to the client.
+
+The outcomes must stay private because a dishonest server can make them depend on
+the key. If it returns its Bell half without swapping in the data, the client
+always obtains `(r_x,r_z) = (0,0)` when the basis bit is 0, and obtains `(0,1)`
+half the time when it is 1. Telling the server whether decryption looked right is
+also a message that this argument does not cover.
 
 Tests inspect the server's **whole** reduced state, including stored `s`
 registers, after tracing out client halves. They also check decoupling from a
@@ -210,7 +236,8 @@ The reference has a 14-qubit joint-state cap and a 1,024-branch decryption cap
 (at most five T/T-dagger gadgets for exhaustive decryption). Its statevector
 memory scales as `2^(n+2M)`. Client classical processing traverses the public
 Clifford gates, with additional copying and validation overhead; it is not
-independent of N. No runtime or hardware-advantage claim follows from these tests.
+independent of N. `openqhe.liang` moves that traversal into `compile_circuit` and
+has the same 14-qubit cap, but no branch cap because it follows one trajectory. No runtime or hardware-advantage claim follows from these tests.
 
 Only the existing Clifford vocabulary plus concrete T/T-dagger gates is
 accepted. Arbitrary rotations, mid-circuit measurement/reset, classical control,
@@ -219,7 +246,10 @@ outside this reference. Universality of Clifford+T means approximation of
 arbitrary unitary computations; it does not make every rotation exactly
 representable or establish quantum advantage.
 
-## Next integration milestone
+## Integration milestone
+
+Items 2 to 4 are implemented in `openqhe.liang`. Item 1 is open, so item 5 is only
+met as an experimental interface and must not be described as reviewed.
 
 1. Review this source-to-circuit mapping and measurement conventions independently.
 2. Design separate setup, evaluation, and client decryption objects that explicitly

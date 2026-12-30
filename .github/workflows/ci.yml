@@ -25,6 +25,7 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: python -m pytest
+      - run: python -m benchmarks --check benchmarks/results/results.json
       - run: python examples/bell_state.py
       - run: python examples/select_protocol.py --family qotp --method clifford
       - run: python -m build

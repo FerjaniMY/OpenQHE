@@ -126,6 +126,7 @@ examples and tests intentionally use small systems.
 - [API and scheme conventions](docs/architecture.md)
 - [Security model and limitations](docs/security-model.md)
 - [QuHE assessment and migration](docs/quhe-assessment.md)
+- [Benchmark tool](docs/benchmarks.md)
 - [Development roadmap](docs/roadmap.md)
 - [SDK blueprint inspired by OpenFHE](docs/sdk-blueprint.md)
 - [Contributing](CONTRIBUTING.md)
@@ -162,6 +163,12 @@ This research code is not included in the installed wheel. The supported
 `openqhe.evaluate` API still rejects T/T†. The reference requires a quantum-capable
 client and Bell pairs, and its client key processing replays the public circuit;
 it is not a complete GT/VGT implementation or compact fully homomorphic scheme.
+
+## Benchmarks
+
+`python -m benchmarks` runs the Clifford scheme and the Liang reference on the same
+circuits in local simulation, then writes a results file and a readable
+[summary](benchmarks/results/summary.md). See [how to read it](docs/benchmarks.md).
 
 ## Origins and licensing
 

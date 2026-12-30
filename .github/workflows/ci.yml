@@ -27,4 +27,5 @@ jobs:
       - run: python -m pytest
       - run: python examples/bell_state.py
       - run: python examples/select_protocol.py --family qotp --method clifford
+      - run: python examples/analyze_circuit.py
       - run: python -m build

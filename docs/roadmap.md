@@ -51,7 +51,8 @@ method catalog, and runnable selection example are implemented. The functional
 API remains compatible and secret keys stay outside the immutable context.
 Known unavailable methods are rejected at construction. See the
 [family review](qhe-families.md) for the classification and implementation status.
-Structured circuit capability and resource analysis remains to be implemented.
+[Circuit analysis](circuit-analysis.md) reports support and logical costs for
+QOTP/Clifford and the Liang reference; other methods are reported as unknown.
 
 Acceptance criterion: an example runs from an installed wheel through the
 context interface, the existing API remains compatible, capability reports

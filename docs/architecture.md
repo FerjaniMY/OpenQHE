@@ -44,6 +44,13 @@ protocol fallback. The existing functional API has no selection parameter and
 continues to mean QOTP/Clifford. No protocol-specific cryptographic security or
 resource parameters are accepted before their implementations exist.
 
+## Circuit analysis
+
+`analyze_circuit(circuit, family=..., method=...)` and `QHEContext.analyze(circuit)`
+return an immutable `CircuitAnalysis` without executing anything. It never
+authorizes evaluation, which validates again. See
+[circuit analysis](circuit-analysis.md) for the fields and compatibility rules.
+
 ## Encryption and key propagation
 
 Let the two masks be a and b, indexed by qubit number. We apply X first and Z

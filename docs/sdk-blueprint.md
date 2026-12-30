@@ -10,8 +10,8 @@ developer experience and research-software practices. OpenQHE is an independent
 project with its own implementation and security claims.
 
 This document describes the target design. Updated October 22, 2026: the public
-family/method context and literature catalog are implemented; structured circuit
-analysis and non-Clifford protocol integration remain proposed. The working
+family/method context, literature catalog, and structured circuit analysis are
+implemented; non-Clifford protocol integration remains proposed. The working
 interface is documented in [architecture.md](architecture.md).
 
 ## What we learn from OpenFHE
@@ -80,8 +80,8 @@ output_key = ctx.update_key(key, circuit)  # client-side operation
 output = ctx.decrypt(evaluated, output_key)
 ```
 
-The proposed `analyze` method should return structured diagnostics, supported/unsupported status,
-and resource estimates with their assumptions. Unknown operations or parameters
+The [`analyze` method](circuit-analysis.md) returns structured diagnostics, support
+status, and resource counts with their assumptions. Unknown operations or parameters
 must produce explicit diagnostics rather than optimistic estimates. Evaluation
 must validate again; a report for one circuit cannot authorize a changed circuit.
 The context should reject unsupported configurations at construction time.
@@ -173,8 +173,8 @@ security guarantee or a practical quantum advantage.
 ## Delivery order
 
 1. The public family/method context, catalog, and installed-package example are
-   implemented with functional-API compatibility. Add structured circuit
-   capability analysis next.
+   implemented with functional-API compatibility, as is structured
+   circuit support and resource analysis.
 2. Integrate the Liang reference behind a distinct protocol interface with
    explicit client state and outcomes. Complete and validate whichever
    classical key-processing layer is claimed by that implementation.

@@ -87,6 +87,20 @@ python examples/select_protocol.py --list
 python examples/select_protocol.py --family qotp --method clifford
 ```
 
+### Check support and cost
+
+```python
+from openqhe import analyze_circuit
+
+report = analyze_circuit(computation, family="qotp", method="clifford")
+print(report.support.value, report.resources.server_qubits, report.resources.bell_pairs)
+# supported 2 0
+```
+
+Unsupported circuits return a report listing every problem. See
+[circuit analysis](docs/circuit-analysis.md) for the fields and the schemes covered,
+or run `python examples/analyze_circuit.py`.
+
 ### Supported evaluation gates
 
 | Gates | Client key update |
@@ -124,6 +138,7 @@ and 3.13. Statevector memory grows exponentially with the number of qubits;
 examples and tests intentionally use small systems.
 
 - [API and scheme conventions](docs/architecture.md)
+- [Circuit support and cost analysis](docs/circuit-analysis.md)
 - [Security model and limitations](docs/security-model.md)
 - [QuHE assessment and migration](docs/quhe-assessment.md)
 - [Development roadmap](docs/roadmap.md)
@@ -134,9 +149,9 @@ examples and tests intentionally use small systems.
 
 OpenQHE takes inspiration from OpenFHE's consistent cryptographic interfaces,
 scheme-specific configuration, runnable examples, and research-software practices.
-The SDK now provides a public family/method context and literature catalog.
-Structured circuit analysis and distinct interfaces for non-Clifford protocols
-are next steps.
+The SDK now provides a public family/method context, literature catalog,
+and structured circuit analysis. Distinct interfaces for non-Clifford protocols
+are a next step.
 The [blueprint](docs/sdk-blueprint.md) distinguishes proposed features from
 current capabilities. OpenQHE remains dedicated to QHE; it is an independent
 project.

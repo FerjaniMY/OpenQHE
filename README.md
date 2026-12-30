@@ -95,6 +95,31 @@ whatever the input was. The client still recovers the exact answer.
 [How it works](docs/how-it-works.md) checks this for one qubit in a few lines of
 Python and explains why it is true.
 
+## Check the answer without QHE
+
+How do you know the decrypted state is right? Run the same circuit on the plain
+input, with no encryption, and compare the two quantum states.
+
+<p align="center">
+  <img src="docs/assets/output-check.svg" alt="Output amplitudes for one key. Encrypted: 01 and 10, with opposite signs. Decrypted: 00 and 11, equal. Without QHE: 00 and 11, equal." width="100%">
+</p>
+
+These are the Bell circuit's output amplitudes for one key:
+
+| Output state | `00` | `01` | `10` | `11` | Fidelity with the check |
+| --- | --- | --- | --- | --- | --- |
+| Encrypted | 0 | 1/√2 | −1/√2 | 0 | 0.000 |
+| Decrypted | 1/√2 | 0 | 0 | 1/√2 | 1.000 |
+| Without QHE (the check) | 1/√2 | 0 | 0 | 1/√2 | – |
+
+Fidelity is 1 when two states are physically the same. A different key can give a
+different encrypted output, but the decrypted output matches the check for all 16
+keys. Reproduce it with:
+
+```sh
+python examples/verify_output.py
+```
+
 ## What works today
 
 | | Status |

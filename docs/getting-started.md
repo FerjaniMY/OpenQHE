@@ -65,6 +65,23 @@ print(result.equiv(plaintext.evolve(circuit)))
 True
 ```
 
+The comparison is the check that QHE worked: `plaintext.evolve(circuit)` runs the
+same circuit without any encryption. The encrypted output is a different state in
+general, and it changes with the key. To see all three states side by side, run
+`python examples/verify_output.py`:
+
+```text
+Encrypted output: 00: +0.000+0.000j  01: +0.707+0.000j  10: -0.707+0.000j  11: +0.000+0.000j
+Decrypted output: 00: +0.707+0.000j  01: +0.000+0.000j  10: +0.000+0.000j  11: +0.707+0.000j
+Without QHE:      00: +0.707+0.000j  01: +0.000+0.000j  10: +0.000+0.000j  11: +0.707+0.000j
+Fidelity, encrypted vs without QHE: 0.000
+Fidelity, decrypted vs without QHE: 1.000
+Keys whose decrypted output matches: 16 of 16
+```
+
+For some keys the encrypted output can happen to equal the right answer. The
+evaluator can't tell when, because it doesn't have the key.
+
 `equiv` compares two states up to a global phase, which has no physical effect.
 Use it instead of comparing amplitudes.
 

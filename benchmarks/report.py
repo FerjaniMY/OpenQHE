@@ -11,6 +11,58 @@ def _bytes(value: int) -> str:
     return f"{value / 1024:.1f} KiB" if value < 1024**2 else f"{value / 1024**2:.1f} MiB"
 
 
+def _amplitude(value: list[float] | None) -> str:
+    if value is None:
+        return "–"
+    real, imaginary = (round(part, 3) + 0.0 for part in value)
+    return f"{real:+.3f}{imaginary:+.3f}j"
+
+
+def _output_sections(results: dict) -> list[str]:
+    cases = results["outputs"]["cases"]
+    rows = [
+        [c["workload"], c["protocol"], f"{round(c['encrypted_fidelity'], 3) + 0.0:.3f}"]
+        + [f"{round(c['encrypted_fidelity_key_average'], 3) + 0.0:.3f}"]
+        + [
+            f"{round(c['encrypted_fidelity_ideal_average'], 3) + 0.0:.3f}",
+            f"{round(c['decrypted_fidelity'], 3) + 0.0:.3f}",
+        ]
+        + ["yes" if c["matches_circuit_without_qhe"] else "**NO**"]
+        for c in cases
+    ]
+    lines = [
+        _table(
+            ["Workload", "Protocol", "Encrypted, one key", "Encrypted, key average"]
+            + ["Ideal average", "Decrypted", "Decrypted matches?"],
+            rows,
+        )
+    ]
+    t_counts = {w["name"]: w["counts"]["t_count"] for w in results["exact"]["workloads"]}
+    for case in cases:
+        states, width = case["states"], len(case["input"])
+        if states is None or width > 2 or t_counts[case["workload"]] > 1:
+            continue
+        encrypted = states["encrypted"]
+        amplitudes = encrypted["amplitudes"] or [None] * 2**width
+        rows = [
+            [f"{index:0{width}b}", f"{encrypted['probabilities'][index]:.3f}"]
+            + [_amplitude(amplitudes[index]), _amplitude(states["decrypted"][index])]
+            + [_amplitude(states["without_qhe"][index])]
+            for index in range(2**width)
+        ]
+        lines += [
+            "",
+            f"`{case['workload']}` with `{case['protocol']}`, one key:",
+            "",
+            _table(
+                ["Basis state", "Encrypted probability", "Encrypted amplitude"]
+                + ["Decrypted amplitude", "Without QHE amplitude"],
+                rows,
+            ),
+        ]
+    return lines
+
+
 _STATUS = {
     "passed": "correct",
     "failed": "**FAILED**",
@@ -88,6 +140,20 @@ def render(results: dict) -> str:
             "",
             "Correct means every decrypted outcome matched plaintext evolution to within "
             f"{settings['tolerance']:g} in every density-matrix entry.",
+            "",
+            "## Encrypted output, decrypted output, and the circuit without QHE",
+            "",
+            "Each circuit is also run directly in Qiskit on the unencrypted input, without "
+            "OpenQHE. That output is the reference. The table gives fidelity with it: 1 means "
+            "the same quantum state.",
+            "",
+            *_output_sections(results),
+            "",
+            "A single key can leave the encrypted output close to the reference by chance. "
+            "Averaged over all keys it should equal the ideal average, 1/2^n. The key-average "
+            "column is an estimate from a few random keys. A dash means the encrypted data "
+            "qubits have no amplitudes of their own, because they are entangled with other "
+            "qubits. States for circuits up to five qubits are in `results.json`.",
             "",
             "## Logical protocol costs",
             "",

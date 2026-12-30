@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "execution": "Local, ideal, noise-free statevector simulation. No quantum hardware.",
   "exact": {
     "settings": {
@@ -2139,7 +2139,7 @@
           "hardware_mapped_cost": null
         },
         "samples": 5,
-        "outcomes_checked": 5,
+        "outcomes_checked": 6,
         "simulated_qubits": 2
       },
       {
@@ -2167,7 +2167,7 @@
           "hardware_mapped_cost": null
         },
         "samples": 5,
-        "outcomes_checked": 5,
+        "outcomes_checked": 6,
         "simulated_qubits": 2
       },
       {
@@ -2195,7 +2195,7 @@
           "hardware_mapped_cost": null
         },
         "samples": 5,
-        "outcomes_checked": 5,
+        "outcomes_checked": 6,
         "simulated_qubits": 5
       },
       {
@@ -2223,7 +2223,7 @@
           "hardware_mapped_cost": null
         },
         "samples": 5,
-        "outcomes_checked": 5,
+        "outcomes_checked": 6,
         "simulated_qubits": 5
       },
       {
@@ -2251,7 +2251,7 @@
           "hardware_mapped_cost": null
         },
         "samples": 5,
-        "outcomes_checked": 5,
+        "outcomes_checked": 6,
         "simulated_qubits": 3
       },
       {
@@ -2279,7 +2279,7 @@
           "hardware_mapped_cost": null
         },
         "samples": 5,
-        "outcomes_checked": 5,
+        "outcomes_checked": 6,
         "simulated_qubits": 3
       },
       {
@@ -2307,7 +2307,7 @@
           "hardware_mapped_cost": null
         },
         "samples": 5,
-        "outcomes_checked": 5,
+        "outcomes_checked": 6,
         "simulated_qubits": 8
       },
       {
@@ -2335,7 +2335,7 @@
           "hardware_mapped_cost": null
         },
         "samples": 5,
-        "outcomes_checked": 5,
+        "outcomes_checked": 6,
         "simulated_qubits": 8
       },
       {
@@ -2370,7 +2370,7 @@
           "hardware_mapped_cost": null
         },
         "samples": 5,
-        "outcomes_checked": 20,
+        "outcomes_checked": 24,
         "simulated_qubits": 4
       },
       {
@@ -2405,7 +2405,7 @@
           "hardware_mapped_cost": null
         },
         "samples": 5,
-        "outcomes_checked": 80,
+        "outcomes_checked": 96,
         "simulated_qubits": 6
       },
       {
@@ -2440,7 +2440,7 @@
           "hardware_mapped_cost": null
         },
         "samples": 5,
-        "outcomes_checked": 320,
+        "outcomes_checked": 384,
         "simulated_qubits": 8
       },
       {
@@ -2475,7 +2475,7 @@
           "hardware_mapped_cost": null
         },
         "samples": 5,
-        "outcomes_checked": 1280,
+        "outcomes_checked": 1536,
         "simulated_qubits": 10
       },
       {
@@ -2510,7 +2510,7 @@
           "hardware_mapped_cost": null
         },
         "samples": 5,
-        "outcomes_checked": 5120,
+        "outcomes_checked": 6144,
         "simulated_qubits": 12
       },
       {
@@ -2545,7 +2545,7 @@
           "hardware_mapped_cost": null
         },
         "samples": 5,
-        "outcomes_checked": 320,
+        "outcomes_checked": 384,
         "simulated_qubits": 10
       },
       {
@@ -2580,7 +2580,7 @@
           "hardware_mapped_cost": null
         },
         "samples": 5,
-        "outcomes_checked": 5120,
+        "outcomes_checked": 6144,
         "simulated_qubits": 11
       },
       {
@@ -2637,6 +2637,1834 @@
       "hardware_mapped_cost": "UNKNOWN: nothing was compiled for or run on hardware."
     }
   },
+  "outputs": {
+    "notes": {
+      "encrypted": "State of the evaluator's data qubits before any client step. With T gates they are entangled with other qubits, so they have no amplitudes of their own.",
+      "decrypted": "State after client decryption; the worst measurement outcome.",
+      "without_qhe": "Qiskit running the same circuit on the plaintext, no OpenQHE.",
+      "fidelity": "Overlap with the without_qhe state; 1 means identical.",
+      "states": "Basis order; [real, imaginary]. Null above the listed width."
+    },
+    "cases": [
+      {
+        "workload": "bell_2q",
+        "protocol": "qotp/clifford",
+        "input": "00",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": 0.15624999999999994,
+        "encrypted_fidelity_ideal_average": 0.25,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999996,
+        "decrypted_outcomes": 1,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.0,
+              0.4999999999999999,
+              0.4999999999999999,
+              0.0
+            ],
+            "amplitudes": [
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.7071067811865475,
+                0.0
+              ],
+              [
+                -0.7071067811865475,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ]
+            ]
+          },
+          "decrypted": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "bell_2q",
+        "protocol": "liang/deferred-reference",
+        "input": "00",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": 0.15624999999999994,
+        "encrypted_fidelity_ideal_average": 0.25,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999996,
+        "decrypted_outcomes": 1,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.0,
+              0.4999999999999999,
+              0.4999999999999999,
+              0.0
+            ],
+            "amplitudes": [
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.7071067811865475,
+                0.0
+              ],
+              [
+                -0.7071067811865475,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ]
+            ]
+          },
+          "decrypted": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "ghz_5q",
+        "protocol": "qotp/clifford",
+        "input": "00000",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": 0.03124999999999999,
+        "encrypted_fidelity_ideal_average": 0.03125,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999996,
+        "decrypted_outcomes": 1,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.4999999999999999,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.4999999999999999,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "amplitudes": [
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.7071067811865475,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                -0.7071067811865475,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ]
+            ]
+          },
+          "decrypted": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "ghz_5q",
+        "protocol": "liang/deferred-reference",
+        "input": "00000",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": 0.03124999999999999,
+        "encrypted_fidelity_ideal_average": 0.03125,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999996,
+        "decrypted_outcomes": 1,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.4999999999999999,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.4999999999999999,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "amplitudes": [
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.7071067811865475,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                -0.7071067811865475,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ]
+            ]
+          },
+          "decrypted": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_3q",
+        "protocol": "qotp/clifford",
+        "input": "000",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": 0.21874999999999972,
+        "encrypted_fidelity_ideal_average": 0.125,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999987,
+        "decrypted_outcomes": 1,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              1.2511701169163113e-34,
+              0.24999999999999983,
+              1.2511701169163113e-34,
+              0.24999999999999983,
+              1.2511701169163113e-34,
+              0.24999999999999983,
+              1.2511701169163113e-34,
+              0.24999999999999983
+            ],
+            "amplitudes": [
+              [
+                4.967391647072134e-33,
+                -1.1185571585378691e-17
+              ],
+              [
+                0.5000000000000001,
+                0.0
+              ],
+              [
+                1.1185571585378694e-17,
+                4.744285295412602e-33
+              ],
+              [
+                2.6090241078691175e-16,
+                -0.5
+              ],
+              [
+                -5.514657273167497e-33,
+                1.1185571585378694e-17
+              ],
+              [
+                0.5,
+                2.6090241078691175e-16
+              ],
+              [
+                -1.1185571585378694e-17,
+                -5.514657273167497e-33
+              ],
+              [
+                2.6090241078691175e-16,
+                -0.5
+              ]
+            ]
+          },
+          "decrypted": [
+            [
+              -0.49999999999999983,
+              0.0
+            ],
+            [
+              0.0,
+              1.118557158537869e-17
+            ],
+            [
+              -0.0,
+              -0.49999999999999983
+            ],
+            [
+              1.118557158537869e-17,
+              0.0
+            ],
+            [
+              -0.49999999999999983,
+              0.0
+            ],
+            [
+              -0.0,
+              -1.118557158537869e-17
+            ],
+            [
+              -0.0,
+              -0.49999999999999983
+            ],
+            [
+              -1.118557158537869e-17,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              -0.49999999999999983,
+              0.0
+            ],
+            [
+              0.0,
+              -1.118557158537869e-17
+            ],
+            [
+              0.0,
+              -0.49999999999999983
+            ],
+            [
+              -1.118557158537869e-17,
+              0.0
+            ],
+            [
+              -0.49999999999999983,
+              0.0
+            ],
+            [
+              0.0,
+              1.118557158537869e-17
+            ],
+            [
+              0.0,
+              -0.49999999999999983
+            ],
+            [
+              1.118557158537869e-17,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_3q",
+        "protocol": "liang/deferred-reference",
+        "input": "000",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": 0.21874999999999972,
+        "encrypted_fidelity_ideal_average": 0.125,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999987,
+        "decrypted_outcomes": 1,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              1.2511701169163113e-34,
+              0.24999999999999983,
+              1.2511701169163113e-34,
+              0.24999999999999983,
+              1.2511701169163113e-34,
+              0.24999999999999983,
+              1.2511701169163113e-34,
+              0.24999999999999983
+            ],
+            "amplitudes": [
+              [
+                4.967391647072134e-33,
+                -1.1185571585378691e-17
+              ],
+              [
+                0.5000000000000001,
+                0.0
+              ],
+              [
+                1.1185571585378694e-17,
+                4.744285295412602e-33
+              ],
+              [
+                2.6090241078691175e-16,
+                -0.5
+              ],
+              [
+                -5.514657273167497e-33,
+                1.1185571585378694e-17
+              ],
+              [
+                0.5,
+                2.6090241078691175e-16
+              ],
+              [
+                -1.1185571585378694e-17,
+                -5.514657273167497e-33
+              ],
+              [
+                2.6090241078691175e-16,
+                -0.5
+              ]
+            ]
+          },
+          "decrypted": [
+            [
+              -0.49999999999999983,
+              0.0
+            ],
+            [
+              0.0,
+              1.118557158537869e-17
+            ],
+            [
+              -0.0,
+              -0.49999999999999983
+            ],
+            [
+              1.118557158537869e-17,
+              0.0
+            ],
+            [
+              -0.49999999999999983,
+              0.0
+            ],
+            [
+              -0.0,
+              -1.118557158537869e-17
+            ],
+            [
+              -0.0,
+              -0.49999999999999983
+            ],
+            [
+              -1.118557158537869e-17,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              -0.49999999999999983,
+              0.0
+            ],
+            [
+              0.0,
+              -1.118557158537869e-17
+            ],
+            [
+              0.0,
+              -0.49999999999999983
+            ],
+            [
+              -1.118557158537869e-17,
+              0.0
+            ],
+            [
+              -0.49999999999999983,
+              0.0
+            ],
+            [
+              0.0,
+              1.118557158537869e-17
+            ],
+            [
+              0.0,
+              -0.49999999999999983
+            ],
+            [
+              1.118557158537869e-17,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_8q",
+        "protocol": "qotp/clifford",
+        "input": "00000000",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": -1.4432929434497856e-49,
+        "encrypted_fidelity_ideal_average": 0.00390625,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999978,
+        "decrypted_outcomes": 1,
+        "states": null,
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_8q",
+        "protocol": "liang/deferred-reference",
+        "input": "00000000",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": -1.4432929434497856e-49,
+        "encrypted_fidelity_ideal_average": 0.00390625,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999978,
+        "decrypted_outcomes": 1,
+        "states": null,
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_t_2q_1t",
+        "protocol": "liang/deferred-reference",
+        "input": "00",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": 0.21874999999999992,
+        "encrypted_fidelity_ideal_average": 0.25,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 1.0,
+        "decrypted_outcomes": 4,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.0,
+              0.0,
+              0.4999999999999999,
+              0.4999999999999999
+            ],
+            "amplitudes": null
+          },
+          "decrypted": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_t_2q_2t",
+        "protocol": "liang/deferred-reference",
+        "input": "00",
+        "encrypted_fidelity": 0.24999999999999978,
+        "encrypted_fidelity_key_average": 0.24999999999999978,
+        "encrypted_fidelity_ideal_average": 0.25,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999996,
+        "decrypted_outcomes": 16,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.2499999999999999,
+              0.2499999999999999,
+              0.2499999999999999,
+              0.2499999999999999
+            ],
+            "amplitudes": null
+          },
+          "decrypted": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              2.2371143170757388e-17
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.9999999999999998,
+              2.2371143170757382e-17
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_t_2q_3t",
+        "protocol": "liang/deferred-reference",
+        "input": "00",
+        "encrypted_fidelity": 0.24999999999999964,
+        "encrypted_fidelity_key_average": 0.2499999999999996,
+        "encrypted_fidelity_ideal_average": 0.25,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999996,
+        "decrypted_outcomes": 64,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.24999999999999978,
+              0.24999999999999978,
+              0.24999999999999978,
+              0.24999999999999978
+            ],
+            "amplitudes": null
+          },
+          "decrypted": [
+            [
+              0.7071067811865476,
+              2.299347170293093e-17
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.7071067811865476,
+              -2.299347170293093e-17
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.7071067811865474,
+              2.299347170293092e-17
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.7071067811865474,
+              -2.299347170293092e-17
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_t_2q_4t",
+        "protocol": "liang/deferred-reference",
+        "input": "00",
+        "encrypted_fidelity": 0.24999999999999953,
+        "encrypted_fidelity_key_average": 0.2499999999999995,
+        "encrypted_fidelity_ideal_average": 0.25,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999993,
+        "decrypted_outcomes": 256,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.2499999999999997,
+              0.2499999999999997,
+              0.2499999999999997,
+              0.2499999999999997
+            ],
+            "amplitudes": null
+          },
+          "decrypted": [
+            [
+              0.0,
+              -0.0
+            ],
+            [
+              -0.5,
+              -0.5
+            ],
+            [
+              0.0,
+              -0.0
+            ],
+            [
+              -0.5,
+              0.5
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.49999999999999983,
+              -0.49999999999999983
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.49999999999999983,
+              0.49999999999999983
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_t_2q_5t",
+        "protocol": "liang/deferred-reference",
+        "input": "00",
+        "encrypted_fidelity": 0.2499999999999994,
+        "encrypted_fidelity_key_average": 0.2499999999999994,
+        "encrypted_fidelity_ideal_average": 0.25,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999989,
+        "decrypted_outcomes": 1024,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.2499999999999996,
+              0.2499999999999996,
+              0.2499999999999996,
+              0.2499999999999996
+            ],
+            "amplitudes": null
+          },
+          "decrypted": [
+            [
+              -0.49999999999999994,
+              -1.9725280260695067e-18
+            ],
+            [
+              -0.49999999999999994,
+              1.9725280260695067e-18
+            ],
+            [
+              0.3535533905932738,
+              -0.3535533905932738
+            ],
+            [
+              -0.3535533905932738,
+              0.3535533905932738
+            ]
+          ],
+          "without_qhe": [
+            [
+              -0.49999999999999983,
+              -3.1116426608676864e-19
+            ],
+            [
+              -0.49999999999999983,
+              3.1116426608676864e-19
+            ],
+            [
+              0.35355339059327356,
+              -0.35355339059327356
+            ],
+            [
+              -0.35355339059327356,
+              0.35355339059327356
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_t_4q_3t",
+        "protocol": "liang/deferred-reference",
+        "input": "0000",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": 0.07031249999999983,
+        "encrypted_fidelity_ideal_average": 0.0625,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999991,
+        "decrypted_outcomes": 64,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.0,
+              0.2499999999999996,
+              0.0,
+              0.2499999999999996,
+              0.2499999999999996,
+              0.0,
+              0.2499999999999996,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "amplitudes": null
+          },
+          "decrypted": [
+            [
+              0.25000000000000006,
+              -0.6035533905932736
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.25,
+              -0.10355339059327362
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.24999999999999997,
+              -0.10355339059327374
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.24999999999999997,
+              0.6035533905932736
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.24999999999999992,
+              -0.6035533905932735
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.2499999999999999,
+              -0.10355339059327377
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.24999999999999994,
+              -0.1035533905932737
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.24999999999999983,
+              0.6035533905932735
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "t_ladder_1q_5t",
+        "protocol": "liang/deferred-reference",
+        "input": "0",
+        "encrypted_fidelity": 0.499999999999999,
+        "encrypted_fidelity_key_average": 0.499999999999999,
+        "encrypted_fidelity_ideal_average": 0.5,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999987,
+        "decrypted_outcomes": 1024,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.4999999999999998,
+              0.4999999999999998
+            ],
+            "amplitudes": null
+          },
+          "decrypted": [
+            [
+              0.8535533905932738,
+              0.5000000000000002
+            ],
+            [
+              3.787981774848933e-17,
+              0.1464466094067264
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.8535533905932731,
+              0.49999999999999967
+            ],
+            [
+              5.551115123125783e-17,
+              0.14644660940672616
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      }
+    ]
+  },
   "measured": {
     "repeats": 5,
     "environment": {
@@ -2650,11 +4478,13 @@
     },
     "source_sha256": {
       "benchmarks/__init__.py": "cd9946fbedef5d56a9e4d7c6a689bb98b338d097a3fa6f5d090f256c0ed4da24",
-      "benchmarks/__main__.py": "aaf9aab2574ddfe5016528b02b650864339acc64baacee2cc5878a088c1f809c",
-      "benchmarks/protocols.py": "97eeed2f244ece6e8d7b5fbb255187087505ba0e95e344392e24af2d150dd18d",
-      "benchmarks/report.py": "bba044dc9bb166b30cefa6d4196e2c413c60f86a20d19c9f5471167c7f9b9403",
+      "benchmarks/__main__.py": "1481737a643e3a59bef2060a0fbc5518481383ceefe0da7f9edb9351cb88c93e",
+      "benchmarks/compare.py": "409c5657f97005fe7f8a2037ac712014a288b79c79f0935eb1687ffd994cfc2e",
+      "benchmarks/outputs.py": "7bc4f91720f3e20a3802f92e4157efb9352924e6020da9b8daf3b0121cc6f362",
+      "benchmarks/protocols.py": "8de371fcba5d99f3968ffcd9bbdc85f305c0609512986860583599a682c0a1b1",
+      "benchmarks/report.py": "e8fa26b2ac3a110445f4a150fdfae22c1dbac51c7650ca55aacf3265bde0eac7",
       "benchmarks/resources.py": "7ae272d97c25285ea8e4f5a11e41b58faf7a873a814b4a864543dd39dd4b0647",
-      "benchmarks/runner.py": "3ca739153091b088109e58cf9337acc049b88ad84af9e2ae37da2be03cc5c251",
+      "benchmarks/runner.py": "3f319dd367fed04b73c0d2cec4b8fbb924e51139c9677fbc0100f640a78c8ea4",
       "benchmarks/workloads.py": "bbcf410d6860c7214704c13b74748dadd17421bd998449e4ff7ea1948b9432ea",
       "research/liang_reference.py": "f81857b1001f55c4a1af35c6ed7d7f89a2256df3a0f9a4369755067f5c135255",
       "src/openqhe/__init__.py": "108581f19eec51a48d8b63eecfe8b6faa11bbf93d887f0f069799be53878c65b",
@@ -2681,23 +4511,23 @@
         },
         "runtime_ms": {
           "encrypt": {
-            "median": 0.569858,
-            "min": 0.475194,
-            "max": 0.667533
+            "median": 0.570171,
+            "min": 0.488878,
+            "max": 0.638841
           },
           "evaluate": {
-            "median": 0.236258,
-            "min": 0.204035,
-            "max": 0.304629
+            "median": 0.211667,
+            "min": 0.182373,
+            "max": 0.299759
           },
           "client": {
-            "median": 0.254613,
-            "min": 0.222998,
-            "max": 0.333719
+            "median": 0.242304,
+            "min": 0.20361,
+            "max": 0.299227
           }
         },
         "timed_runs": 25,
-        "python_peak_memory_bytes": 35466
+        "python_peak_memory_bytes": 35688
       },
       {
         "workload": "bell_2q",
@@ -2709,23 +4539,23 @@
         },
         "runtime_ms": {
           "encrypt": {
-            "median": 0.567002,
-            "min": 0.469559,
-            "max": 0.652827
+            "median": 0.555908,
+            "min": 0.453432,
+            "max": 0.630942
           },
           "evaluate": {
-            "median": 0.408761,
-            "min": 0.35324,
-            "max": 0.474715
+            "median": 0.399261,
+            "min": 0.312978,
+            "max": 0.448573
           },
           "client": {
-            "median": 0.318613,
-            "min": 0.244532,
-            "max": 0.398971
+            "median": 0.2903,
+            "min": 0.261113,
+            "max": 0.347912
           }
         },
         "timed_runs": 25,
-        "python_peak_memory_bytes": 50038
+        "python_peak_memory_bytes": 50313
       },
       {
         "workload": "ghz_5q",
@@ -2737,23 +4567,23 @@
         },
         "runtime_ms": {
           "encrypt": {
-            "median": 0.596903,
-            "min": 0.524041,
-            "max": 0.724267
+            "median": 0.704465,
+            "min": 0.589009,
+            "max": 0.791721
           },
           "evaluate": {
-            "median": 0.278628,
-            "min": 0.251407,
-            "max": 0.341318
+            "median": 0.297032,
+            "min": 0.264115,
+            "max": 0.370169
           },
           "client": {
-            "median": 0.320883,
-            "min": 0.274415,
-            "max": 0.37135
+            "median": 0.359889,
+            "min": 0.278986,
+            "max": 0.420337
           }
         },
         "timed_runs": 25,
-        "python_peak_memory_bytes": 42914
+        "python_peak_memory_bytes": 42967
       },
       {
         "workload": "ghz_5q",
@@ -2765,23 +4595,23 @@
         },
         "runtime_ms": {
           "encrypt": {
-            "median": 0.558483,
-            "min": 0.47738,
-            "max": 0.720208
+            "median": 0.692299,
+            "min": 0.6097,
+            "max": 0.935241
           },
           "evaluate": {
-            "median": 0.489168,
-            "min": 0.450914,
-            "max": 0.582351
+            "median": 0.542283,
+            "min": 0.473841,
+            "max": 0.87119
           },
           "client": {
-            "median": 0.36592,
-            "min": 0.304114,
-            "max": 0.451101
+            "median": 0.422262,
+            "min": 0.344092,
+            "max": 0.711127
           }
         },
         "timed_runs": 25,
-        "python_peak_memory_bytes": 59249
+        "python_peak_memory_bytes": 59291
       },
       {
         "workload": "clifford_3q",
@@ -2793,23 +4623,23 @@
         },
         "runtime_ms": {
           "encrypt": {
-            "median": 0.542333,
-            "min": 0.449384,
-            "max": 0.592715
+            "median": 0.612611,
+            "min": 0.517885,
+            "max": 0.716656
           },
           "evaluate": {
-            "median": 0.703562,
-            "min": 0.644242,
-            "max": 0.76128
+            "median": 0.773382,
+            "min": 0.677569,
+            "max": 0.823608
           },
           "client": {
-            "median": 0.295896,
-            "min": 0.233869,
-            "max": 0.373075
+            "median": 0.323107,
+            "min": 0.252133,
+            "max": 0.403222
           }
         },
         "timed_runs": 25,
-        "python_peak_memory_bytes": 41141
+        "python_peak_memory_bytes": 41319
       },
       {
         "workload": "clifford_3q",
@@ -2821,23 +4651,23 @@
         },
         "runtime_ms": {
           "encrypt": {
-            "median": 0.515798,
-            "min": 0.475634,
-            "max": 0.583194
+            "median": 0.660413,
+            "min": 0.603278,
+            "max": 0.73752
           },
           "evaluate": {
-            "median": 1.333593,
-            "min": 1.250512,
-            "max": 1.449743
+            "median": 1.423665,
+            "min": 1.32792,
+            "max": 1.526469
           },
           "client": {
-            "median": 0.339457,
-            "min": 0.277643,
-            "max": 0.401978
+            "median": 0.370131,
+            "min": 0.321234,
+            "max": 0.516062
           }
         },
         "timed_runs": 25,
-        "python_peak_memory_bytes": 56099
+        "python_peak_memory_bytes": 56321
       },
       {
         "workload": "clifford_8q",
@@ -2849,23 +4679,23 @@
         },
         "runtime_ms": {
           "encrypt": {
-            "median": 0.643657,
-            "min": 0.531058,
-            "max": 1.008299
+            "median": 0.770502,
+            "min": 0.630854,
+            "max": 1.108428
           },
           "evaluate": {
-            "median": 1.826311,
-            "min": 1.639615,
-            "max": 2.305631
+            "median": 2.032935,
+            "min": 1.900471,
+            "max": 2.656561
           },
           "client": {
-            "median": 0.558692,
-            "min": 0.390808,
-            "max": 0.68939
+            "median": 0.631287,
+            "min": 0.522818,
+            "max": 0.861775
           }
         },
         "timed_runs": 25,
-        "python_peak_memory_bytes": 63107
+        "python_peak_memory_bytes": 63239
       },
       {
         "workload": "clifford_8q",
@@ -2877,23 +4707,23 @@
         },
         "runtime_ms": {
           "encrypt": {
-            "median": 0.638245,
-            "min": 0.521954,
-            "max": 0.747313
+            "median": 0.774787,
+            "min": 0.648248,
+            "max": 1.13088
           },
           "evaluate": {
-            "median": 3.218179,
-            "min": 2.728591,
-            "max": 3.585467
+            "median": 3.518452,
+            "min": 3.341824,
+            "max": 7.718372
           },
           "client": {
-            "median": 0.569612,
-            "min": 0.460348,
-            "max": 0.816147
+            "median": 0.729491,
+            "min": 0.581461,
+            "max": 1.047354
           }
         },
         "timed_runs": 25,
-        "python_peak_memory_bytes": 87447
+        "python_peak_memory_bytes": 87625
       },
       {
         "workload": "clifford_t_2q_1t",
@@ -2905,51 +4735,51 @@
         },
         "runtime_ms": {
           "encrypt": {
-            "median": 0.477534,
-            "min": 0.416177,
-            "max": 0.53173
+            "median": 0.588531,
+            "min": 0.514719,
+            "max": 0.90098
           },
           "evaluate": {
-            "median": 0.912527,
-            "min": 0.815001,
-            "max": 1.08282
+            "median": 0.985873,
+            "min": 0.926663,
+            "max": 1.465906
           },
           "client": {
-            "median": 1.393293,
-            "min": 1.190882,
-            "max": 1.981936
+            "median": 1.457274,
+            "min": 1.321558,
+            "max": 1.599999
           }
         },
         "timed_runs": 25,
-        "python_peak_memory_bytes": 99250
+        "python_peak_memory_bytes": 99408
       },
       {
         "workload": "clifford_t_2q_2t",
         "protocol": "liang/deferred-reference",
         "correctness": {
-          "min_fidelity": 0.9999999999999998,
+          "min_fidelity": 0.9999999999999996,
           "max_density_entry_error": 4.442466844553282e-16,
           "max_probability_sum_error": 1.1102230246251565e-15
         },
         "runtime_ms": {
           "encrypt": {
-            "median": 0.519321,
-            "min": 0.464401,
-            "max": 0.584295
+            "median": 0.514867,
+            "min": 0.43294,
+            "max": 0.62072
           },
           "evaluate": {
-            "median": 1.283115,
-            "min": 1.234054,
-            "max": 1.360311
+            "median": 1.242433,
+            "min": 1.127409,
+            "max": 1.486081
           },
           "client": {
-            "median": 5.172017,
-            "min": 5.056879,
-            "max": 5.412652
+            "median": 4.924238,
+            "min": 4.614741,
+            "max": 6.287683
           }
         },
         "timed_runs": 25,
-        "python_peak_memory_bytes": 262699
+        "python_peak_memory_bytes": 262905
       },
       {
         "workload": "clifford_t_2q_3t",
@@ -2961,23 +4791,23 @@
         },
         "runtime_ms": {
           "encrypt": {
-            "median": 0.502214,
-            "min": 0.454076,
-            "max": 0.595128
+            "median": 0.480247,
+            "min": 0.417646,
+            "max": 0.525823
           },
           "evaluate": {
-            "median": 1.609508,
-            "min": 1.490212,
-            "max": 1.823061
+            "median": 1.559959,
+            "min": 1.420998,
+            "max": 1.63313
           },
           "client": {
-            "median": 20.656922,
-            "min": 18.740355,
-            "max": 22.523827
+            "median": 19.258297,
+            "min": 18.370471,
+            "max": 19.982536
           }
         },
         "timed_runs": 25,
-        "python_peak_memory_bytes": 542101
+        "python_peak_memory_bytes": 544783
       },
       {
         "workload": "clifford_t_2q_4t",
@@ -2989,23 +4819,23 @@
         },
         "runtime_ms": {
           "encrypt": {
-            "median": 0.496395,
-            "min": 0.355426,
-            "max": 0.601154
+            "median": 0.534527,
+            "min": 0.327425,
+            "max": 0.659402
           },
           "evaluate": {
-            "median": 2.334586,
-            "min": 2.062673,
-            "max": 2.583941
+            "median": 2.324681,
+            "min": 2.161133,
+            "max": 2.639024
           },
           "client": {
-            "median": 85.966417,
-            "min": 69.404413,
-            "max": 105.575387
+            "median": 85.627826,
+            "min": 76.995236,
+            "max": 89.697205
           }
         },
         "timed_runs": 25,
-        "python_peak_memory_bytes": 854013
+        "python_peak_memory_bytes": 853883
       },
       {
         "workload": "clifford_t_2q_5t",
@@ -3017,79 +4847,79 @@
         },
         "runtime_ms": {
           "encrypt": {
-            "median": 0.596682,
-            "min": 0.354354,
-            "max": 0.778405
+            "median": 0.595355,
+            "min": 0.315461,
+            "max": 0.775342
           },
           "evaluate": {
-            "median": 3.486552,
-            "min": 3.074016,
-            "max": 4.050308
+            "median": 3.407269,
+            "min": 3.00726,
+            "max": 3.776485
           },
           "client": {
-            "median": 351.085407,
-            "min": 277.543677,
-            "max": 418.433745
+            "median": 341.299158,
+            "min": 271.255966,
+            "max": 358.247931
           }
         },
         "timed_runs": 25,
-        "python_peak_memory_bytes": 1757426
+        "python_peak_memory_bytes": 1752022
       },
       {
         "workload": "clifford_t_4q_3t",
         "protocol": "liang/deferred-reference",
         "correctness": {
           "min_fidelity": 0.9999999999999987,
-          "max_density_entry_error": 3.331588996413632e-16,
+          "max_density_entry_error": 4.710277376051326e-16,
           "max_probability_sum_error": 1.887379141862766e-15
         },
         "runtime_ms": {
           "encrypt": {
-            "median": 0.648199,
-            "min": 0.485423,
-            "max": 1.062609
+            "median": 0.659225,
+            "min": 0.559122,
+            "max": 1.01951
           },
           "evaluate": {
-            "median": 2.444844,
-            "min": 2.178491,
-            "max": 3.958087
+            "median": 2.583879,
+            "min": 2.384956,
+            "max": 4.275502
           },
           "client": {
-            "median": 27.066236,
-            "min": 23.648087,
-            "max": 37.237258
+            "median": 28.373334,
+            "min": 26.485528,
+            "max": 38.338293
           }
         },
         "timed_runs": 25,
-        "python_peak_memory_bytes": 615584
+        "python_peak_memory_bytes": 616960
       },
       {
         "workload": "t_ladder_1q_5t",
         "protocol": "liang/deferred-reference",
         "correctness": {
           "min_fidelity": 0.999999999999998,
-          "max_density_entry_error": 1.8874314636449875e-15,
+          "max_density_entry_error": 1.887449171503463e-15,
           "max_probability_sum_error": 2.886579864025407e-15
         },
         "runtime_ms": {
           "encrypt": {
-            "median": 0.532571,
-            "min": 0.430299,
-            "max": 0.946496
+            "median": 0.566478,
+            "min": 0.373601,
+            "max": 0.701931
           },
           "evaluate": {
-            "median": 1.578715,
-            "min": 1.245851,
-            "max": 2.7104
+            "median": 1.593836,
+            "min": 1.345965,
+            "max": 1.680454
           },
           "client": {
-            "median": 300.975577,
-            "min": 253.065368,
-            "max": 492.608334
+            "median": 290.696081,
+            "min": 236.444688,
+            "max": 306.316839
           }
         },
         "timed_runs": 25,
-        "python_peak_memory_bytes": 1495704
+        "python_peak_memory_bytes": 1491040
       }
     ]
   }

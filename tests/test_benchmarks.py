@@ -1,12 +1,16 @@
 import json
+from itertools import product
 from pathlib import Path
 
+import numpy as np
 import pytest
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector
 
-from benchmarks import runner
+from benchmarks import outputs, runner
 from benchmarks.__main__ import main
+from benchmarks.compare import same
+from benchmarks.outputs import compare_outputs
 from benchmarks.protocols import PROTOCOLS
 from benchmarks.report import render
 from benchmarks.resources import PROVENANCE, circuit_counts, protocol_costs
@@ -79,6 +83,7 @@ def test_only_cases_that_ran_have_measurements(results):
 def test_exact_section_is_reproducible(results):
     again = runner.run(samples=2, repeats=2, seed=7, only=SMALL)
     assert again["exact"] == results["exact"]
+    assert same(again["outputs"], results["outputs"])
 
 
 def test_wrong_output_is_reported_as_failed():
@@ -86,7 +91,7 @@ def test_wrong_output_is_reported_as_failed():
         return [(1.0, Statevector.from_label("00"))]
 
     broken = runner.Protocol(**{**vars(CLIFFORD), "decrypt": wrong})
-    exact, _ = runner.run_case(next(workloads()), broken, samples=1, repeats=1, seed=0)
+    exact, _, _ = runner.run_case(next(workloads()), broken, samples=1, repeats=1, seed=0)
     assert exact["status"] == "failed"
 
 
@@ -96,7 +101,7 @@ def test_missing_branch_is_reported_as_failed():
 
     workload = next(w for w in workloads() if w.name == "clifford_t_2q_1t")
     broken = runner.Protocol(**{**vars(LIANG), "decrypt": incomplete})
-    exact, _ = runner.run_case(workload, broken, samples=1, repeats=1, seed=0)
+    exact, _, _ = runner.run_case(workload, broken, samples=1, repeats=1, seed=0)
     assert exact["status"] == "failed"
 
 
@@ -120,6 +125,53 @@ def test_summary_labels_simulation_and_unknowns(results):
     assert "No quantum hardware" in summary
     assert "UNKNOWN" in summary and "ASSUMPTION" in summary
     assert "over simulator limit" in summary
+    assert "Without QHE amplitude" in summary
+
+
+def test_decrypted_output_matches_the_circuit_without_qhe(results):
+    cases = {(c["workload"], c["protocol"]): c for c in results["outputs"]["cases"]}
+    assert set(cases) == {k for k, status in _statuses(results).items() if status == "passed"}
+    half = 0.5**0.5
+    bell = [[half, 0.0], [0.0, 0.0], [0.0, 0.0], [half, 0.0]]
+    for protocol in PROTOCOLS:
+        states = cases["bell_2q", protocol.name]["states"]
+        assert same(states["without_qhe"], bell)
+        assert same(states["decrypted"], bell)
+        assert sum(states["encrypted"]["probabilities"]) == pytest.approx(1)
+    assert all(c["matches_circuit_without_qhe"] for c in cases.values())
+
+
+class _FixedKeys:
+    """Hand out every two-qubit key once, in place of random bits."""
+
+    def __init__(self):
+        self.halves = [half for bits in product((0, 1), repeat=4) for half in (bits[:2], bits[2:])]
+
+    def integers(self, high, size):
+        return np.array(self.halves.pop(0))
+
+
+@pytest.mark.parametrize(
+    ("name", "protocol"),
+    [("bell_2q", CLIFFORD), ("bell_2q", LIANG), ("clifford_t_2q_1t", LIANG)],
+    ids=lambda value: getattr(value, "name", value),
+)
+def test_encrypted_fidelity_over_all_keys_is_the_ideal_average(monkeypatch, name, protocol):
+    monkeypatch.setattr(outputs, "KEYS_AVERAGED", 16)
+    workload = next(w for w in workloads() if w.name == name)
+    record, _, _ = compare_outputs(workload, protocol, _FixedKeys())
+    assert record["encrypted_fidelity_key_average"] == pytest.approx(0.25)
+    assert record["encrypted_fidelity_ideal_average"] == 0.25
+
+
+def test_encrypted_output_is_mixed_only_with_t_gates(results):
+    amplitudes = {
+        (c["workload"], c["protocol"]): c["states"]["encrypted"]["amplitudes"]
+        for c in results["outputs"]["cases"]
+    }
+    assert amplitudes["bell_2q", CLIFFORD.name] is not None
+    assert same(amplitudes["bell_2q", LIANG.name], amplitudes["bell_2q", CLIFFORD.name])
+    assert amplitudes["clifford_t_2q_1t", LIANG.name] is None
 
 
 def test_command_writes_then_checks_results(tmp_path, monkeypatch, capsys):
@@ -132,10 +184,16 @@ def test_command_writes_then_checks_results(tmp_path, monkeypatch, capsys):
     assert main(["--check", str(path)]) == 0
 
     results = json.loads(path.read_text(encoding="utf-8"))
-    results["exact"]["cases"][-1]["costs"]["bell_pairs"] = 0
-    path.write_text(json.dumps(results), encoding="utf-8")
-    assert main(["--check", str(path)]) == 1
-    assert "cases" in capsys.readouterr().out
+    for section, edit in {
+        "exact": lambda case: case["costs"].update(bell_pairs=0),
+        "outputs": lambda case: case.update(decrypted_fidelity=0.5),
+    }.items():
+        changed = json.loads(json.dumps(results))
+        edit(changed[section]["cases"][-1])
+        path.write_text(json.dumps(changed), encoding="utf-8")
+        capsys.readouterr()
+        assert main(["--check", str(path)]) == 1
+        assert f"{section}.cases" in capsys.readouterr().out
 
 
 def test_committed_workloads_and_counts_are_current():

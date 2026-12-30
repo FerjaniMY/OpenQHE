@@ -161,6 +161,8 @@ Each comparison should report:
   transmissions, classical messages, and adaptive rounds.
 - Client key-update/decryption work and any classical FHE parameters or costs.
 - Simulator runtime and peak memory with environment and software versions.
+- Encrypted output state, decrypted output state, and the output of the same
+  circuit run without QHE. That last run is the reference for correctness.
 - Correctness metric, sampling uncertainty where applicable, and corpus size.
 
 Separate logical protocol counts, hardware-mapped costs, and classical

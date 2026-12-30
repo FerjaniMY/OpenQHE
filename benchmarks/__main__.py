@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from .compare import same
 from .report import render
 from .runner import run
 
@@ -27,19 +28,24 @@ def main(argv: list[str] | None = None) -> int:
         "--check",
         type=Path,
         metavar="RESULTS_JSON",
-        help="rerun with that file's settings and compare its exact section; write nothing",
+        help="rerun with that file's settings and compare exact and outputs; write nothing",
     )
     args = parser.parse_args(argv)
 
     if args.check:
-        recorded = json.loads(args.check.read_text(encoding="utf-8"))["exact"]
-        settings = recorded["settings"]
-        fresh = run(settings["samples"], 1, settings["seed"])["exact"]
-        if fresh != recorded:
-            changed = [key for key in fresh if fresh[key] != recorded.get(key)]
-            print(f"Exact results differ from {args.check}: {', '.join(changed)}")
+        recorded = json.loads(args.check.read_text(encoding="utf-8"))
+        settings = recorded["exact"]["settings"]
+        fresh = run(settings["samples"], 1, settings["seed"])
+        changed = [
+            f"{section}.{key}"
+            for section in ("exact", "outputs")
+            for key in fresh[section]
+            if not same(fresh[section][key], recorded.get(section, {}).get(key))
+        ]
+        if changed:
+            print(f"Results differ from {args.check}: {', '.join(changed)}")
             return 1
-        print(f"Exact results match {args.check}")
+        print(f"Exact results and output states match {args.check}")
         return 0
 
     results = run(args.samples, args.repeats, args.seed)

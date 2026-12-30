@@ -23,6 +23,57 @@ Python 3.13.18, Qiskit 2.6.3, NumPy 2.5.3, Linux x86_64, 4 CPUs. Seed 2026, 5 ra
 
 Correct means every decrypted outcome matched plaintext evolution to within 1e-10 in every density-matrix entry.
 
+## Encrypted output, decrypted output, and the circuit without QHE
+
+Each circuit is also run directly in Qiskit on the unencrypted input, without OpenQHE. That output is the reference. The table gives fidelity with it: 1 means the same quantum state.
+
+| Workload | Protocol | Encrypted, one key | Encrypted, key average | Ideal average | Decrypted | Decrypted matches? |
+| --- | --- | --- | --- | --- | --- | --- |
+| bell_2q | qotp/clifford | 0.000 | 0.156 | 0.250 | 1.000 | yes |
+| bell_2q | liang/deferred-reference | 0.000 | 0.156 | 0.250 | 1.000 | yes |
+| ghz_5q | qotp/clifford | 0.000 | 0.031 | 0.031 | 1.000 | yes |
+| ghz_5q | liang/deferred-reference | 0.000 | 0.031 | 0.031 | 1.000 | yes |
+| clifford_3q | qotp/clifford | 0.000 | 0.219 | 0.125 | 1.000 | yes |
+| clifford_3q | liang/deferred-reference | 0.000 | 0.219 | 0.125 | 1.000 | yes |
+| clifford_8q | qotp/clifford | 0.000 | 0.000 | 0.004 | 1.000 | yes |
+| clifford_8q | liang/deferred-reference | 0.000 | 0.000 | 0.004 | 1.000 | yes |
+| clifford_t_2q_1t | liang/deferred-reference | 0.000 | 0.219 | 0.250 | 1.000 | yes |
+| clifford_t_2q_2t | liang/deferred-reference | 0.250 | 0.250 | 0.250 | 1.000 | yes |
+| clifford_t_2q_3t | liang/deferred-reference | 0.250 | 0.250 | 0.250 | 1.000 | yes |
+| clifford_t_2q_4t | liang/deferred-reference | 0.250 | 0.250 | 0.250 | 1.000 | yes |
+| clifford_t_2q_5t | liang/deferred-reference | 0.250 | 0.250 | 0.250 | 1.000 | yes |
+| clifford_t_4q_3t | liang/deferred-reference | 0.000 | 0.070 | 0.062 | 1.000 | yes |
+| t_ladder_1q_5t | liang/deferred-reference | 0.500 | 0.500 | 0.500 | 1.000 | yes |
+
+`bell_2q` with `qotp/clifford`, one key:
+
+| Basis state | Encrypted probability | Encrypted amplitude | Decrypted amplitude | Without QHE amplitude |
+| --- | --- | --- | --- | --- |
+| 00 | 0.000 | +0.000+0.000j | +0.707+0.000j | +0.707+0.000j |
+| 01 | 0.500 | +0.707+0.000j | +0.000+0.000j | +0.000+0.000j |
+| 10 | 0.500 | -0.707+0.000j | +0.000+0.000j | +0.000+0.000j |
+| 11 | 0.000 | +0.000+0.000j | +0.707+0.000j | +0.707+0.000j |
+
+`bell_2q` with `liang/deferred-reference`, one key:
+
+| Basis state | Encrypted probability | Encrypted amplitude | Decrypted amplitude | Without QHE amplitude |
+| --- | --- | --- | --- | --- |
+| 00 | 0.000 | +0.000+0.000j | +0.707+0.000j | +0.707+0.000j |
+| 01 | 0.500 | +0.707+0.000j | +0.000+0.000j | +0.000+0.000j |
+| 10 | 0.500 | -0.707+0.000j | +0.000+0.000j | +0.000+0.000j |
+| 11 | 0.000 | +0.000+0.000j | +0.707+0.000j | +0.707+0.000j |
+
+`clifford_t_2q_1t` with `liang/deferred-reference`, one key:
+
+| Basis state | Encrypted probability | Encrypted amplitude | Decrypted amplitude | Without QHE amplitude |
+| --- | --- | --- | --- | --- |
+| 00 | 0.000 | – | +1.000+0.000j | +1.000+0.000j |
+| 01 | 0.000 | – | +0.000+0.000j | +0.000+0.000j |
+| 10 | 0.500 | – | +0.000+0.000j | +0.000+0.000j |
+| 11 | 0.500 | – | +0.000+0.000j | +0.000+0.000j |
+
+A single key can leave the encrypted output close to the reference by chance. Averaged over all keys it should equal the ideal average, 1/2^n. The key-average column is an estimate from a few random keys. A dash means the encrypted data qubits have no amplitudes of their own, because they are entangled with other qubits. States for circuits up to five qubits are in `results.json`.
+
 ## Logical protocol costs
 
 Counts and formulas, independent of the simulator. T/T-dagger gates cost one Bell pair each; at zero T gates the two methods coincide.
@@ -55,21 +106,21 @@ Median wall time in milliseconds on this machine. These are not protocol executi
 
 | Workload | Protocol | Simulated qubits | Outcomes checked | Encrypt ms | Evaluate ms | Client ms | Python peak memory | Max error |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| bell_2q | qotp/clifford | 2 | 5 | 0.570 | 0.236 | 0.255 | 34.6 KiB | 5.7e-17 |
-| bell_2q | liang/deferred-reference | 2 | 5 | 0.567 | 0.409 | 0.319 | 48.9 KiB | 5.7e-17 |
-| ghz_5q | qotp/clifford | 5 | 5 | 0.597 | 0.279 | 0.321 | 41.9 KiB | 4.2e-17 |
-| ghz_5q | liang/deferred-reference | 5 | 5 | 0.558 | 0.489 | 0.366 | 57.9 KiB | 4.2e-17 |
-| clifford_3q | qotp/clifford | 3 | 5 | 0.542 | 0.704 | 0.296 | 40.2 KiB | 1.1e-16 |
-| clifford_3q | liang/deferred-reference | 3 | 5 | 0.516 | 1.334 | 0.339 | 54.8 KiB | 1.1e-16 |
-| clifford_8q | qotp/clifford | 8 | 5 | 0.644 | 1.826 | 0.559 | 61.6 KiB | 1.2e-17 |
-| clifford_8q | liang/deferred-reference | 8 | 5 | 0.638 | 3.218 | 0.570 | 85.4 KiB | 1.2e-17 |
-| clifford_t_2q_1t | liang/deferred-reference | 4 | 20 | 0.478 | 0.913 | 1.393 | 96.9 KiB | 1.9e-16 |
-| clifford_t_2q_2t | liang/deferred-reference | 6 | 80 | 0.519 | 1.283 | 5.172 | 256.5 KiB | 4.4e-16 |
-| clifford_t_2q_3t | liang/deferred-reference | 8 | 320 | 0.502 | 1.610 | 20.657 | 529.4 KiB | 4.4e-16 |
-| clifford_t_2q_4t | liang/deferred-reference | 10 | 1280 | 0.496 | 2.335 | 85.966 | 834.0 KiB | 1.0e-15 |
-| clifford_t_2q_5t | liang/deferred-reference | 12 | 5120 | 0.597 | 3.487 | 351.085 | 1.7 MiB | 1.3e-15 |
-| clifford_t_4q_3t | liang/deferred-reference | 10 | 320 | 0.648 | 2.445 | 27.066 | 601.2 KiB | 3.3e-16 |
-| t_ladder_1q_5t | liang/deferred-reference | 11 | 5120 | 0.533 | 1.579 | 300.976 | 1.4 MiB | 1.9e-15 |
+| bell_2q | qotp/clifford | 2 | 6 | 0.570 | 0.212 | 0.242 | 34.9 KiB | 5.7e-17 |
+| bell_2q | liang/deferred-reference | 2 | 6 | 0.556 | 0.399 | 0.290 | 49.1 KiB | 5.7e-17 |
+| ghz_5q | qotp/clifford | 5 | 6 | 0.704 | 0.297 | 0.360 | 42.0 KiB | 4.2e-17 |
+| ghz_5q | liang/deferred-reference | 5 | 6 | 0.692 | 0.542 | 0.422 | 57.9 KiB | 4.2e-17 |
+| clifford_3q | qotp/clifford | 3 | 6 | 0.613 | 0.773 | 0.323 | 40.4 KiB | 1.1e-16 |
+| clifford_3q | liang/deferred-reference | 3 | 6 | 0.660 | 1.424 | 0.370 | 55.0 KiB | 1.1e-16 |
+| clifford_8q | qotp/clifford | 8 | 6 | 0.771 | 2.033 | 0.631 | 61.8 KiB | 1.2e-17 |
+| clifford_8q | liang/deferred-reference | 8 | 6 | 0.775 | 3.518 | 0.729 | 85.6 KiB | 1.2e-17 |
+| clifford_t_2q_1t | liang/deferred-reference | 4 | 24 | 0.589 | 0.986 | 1.457 | 97.1 KiB | 1.9e-16 |
+| clifford_t_2q_2t | liang/deferred-reference | 6 | 96 | 0.515 | 1.242 | 4.924 | 256.7 KiB | 4.4e-16 |
+| clifford_t_2q_3t | liang/deferred-reference | 8 | 384 | 0.480 | 1.560 | 19.258 | 532.0 KiB | 4.4e-16 |
+| clifford_t_2q_4t | liang/deferred-reference | 10 | 1536 | 0.535 | 2.325 | 85.628 | 833.9 KiB | 1.0e-15 |
+| clifford_t_2q_5t | liang/deferred-reference | 12 | 6144 | 0.595 | 3.407 | 341.299 | 1.7 MiB | 1.3e-15 |
+| clifford_t_4q_3t | liang/deferred-reference | 10 | 384 | 0.659 | 2.584 | 28.373 | 602.5 KiB | 4.7e-16 |
+| t_ladder_1q_5t | liang/deferred-reference | 11 | 6144 | 0.566 | 1.594 | 290.696 | 1.4 MiB | 1.9e-15 |
 
 Peak seen by tracemalloc (Python and NumPy) in one separate run. Memory Qiskit allocates in native code is not included.
 

@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from qiskit import QuantumCircuit
-from qiskit.quantum_info import Statevector
+from qiskit.quantum_info import DensityMatrix, Statevector, partial_trace
 
 import openqhe
 from openqhe import Ciphertext, QOTPKey
@@ -26,6 +26,8 @@ class Protocol:
     decrypt: Callable[[Any, QOTPKey, QuantumCircuit], list[tuple[float, Statevector]]]
     # (Bell pairs, server gates) really present in an evaluation, where observable.
     observed: Callable[[Any], tuple[int, int] | None]
+    # State of the evaluator's data qubits before any client step.
+    encrypted_output: Callable[[Any, int], DensityMatrix]
     simulated_qubits: Callable[[int, int], int]
     over_limit: Callable[[int, int], bool]
 
@@ -44,6 +46,12 @@ def _liang_observed(evaluated):
     return len(evaluated.gadgets), sum(c for g, c in operations.items() if g != "barrier")
 
 
+def _liang_encrypted_output(evaluated, n):
+    joint = evaluated.joint_state
+    helpers = list(range(n, joint.num_qubits))
+    return partial_trace(joint, helpers) if helpers else DensityMatrix(joint)
+
+
 PROTOCOLS = (
     Protocol(
         name="qotp/clifford",
@@ -52,6 +60,7 @@ PROTOCOLS = (
         evaluate=openqhe.evaluate,
         decrypt=_clifford_decrypt,
         observed=lambda evaluated: None,
+        encrypted_output=lambda evaluated, n: DensityMatrix(evaluated.state),
         simulated_qubits=lambda n, t: n,
         over_limit=lambda n, t: False,
     ),
@@ -62,6 +71,7 @@ PROTOCOLS = (
         evaluate=liang_reference.evaluate_deferred,
         decrypt=_liang_decrypt,
         observed=_liang_observed,
+        encrypted_output=_liang_encrypted_output,
         simulated_qubits=lambda n, t: n + 2 * t,
         over_limit=lambda n, t: (
             n + 2 * t > liang_reference.MAX_SIMULATOR_QUBITS or 4**t > liang_reference.MAX_BRANCHES

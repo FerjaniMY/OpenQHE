@@ -82,6 +82,12 @@ transport boundaries before proposing cloud execution.
 Acceptance criterion: documented examples reproduce published expectations,
 and resource/performance reports state simulator and protocol costs separately.
 
+The benchmark tool (`python -m benchmarks`, [guide](benchmarks.md)) compares the
+implemented protocols. Every run must show three outputs for each circuit: the
+encrypted quantum state, the decrypted quantum state, and the state from the same
+circuit without QHE. The decrypted state is verified against the last one. New
+protocols added to the tool must supply all three.
+
 Follow with a second published QHE construction for comparative experiments,
 a structured tutorial path, and versioned documentation. Resource reports should
 state workloads, assumptions, environments, and reproducibility instructions.

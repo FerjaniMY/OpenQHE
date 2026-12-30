@@ -6,7 +6,15 @@ from qiskit import QuantumCircuit
 from qiskit.quantum_info import DensityMatrix, Statevector, partial_trace
 
 from openqhe import QOTPKey, encrypt
-from research.fault_study import CHECKS, CIRCUITS, TOLERANCE, large_circuits, run_checks
+from research.fault_study import (
+    CHECKS,
+    CIRCUITS,
+    TOLERANCE,
+    TWO_RUN_CIRCUITS,
+    large_circuits,
+    run_checks,
+    two_run_distance,
+)
 from research.liang_reference import evaluate_deferred
 from research.protocol_runs import DESIGNS, enumerate_runs, ideal, sample_run
 
@@ -18,6 +26,18 @@ EXPECTED = {
     ("clifford", "shared_key", "clifford_2q"): {"ciphertext", "server_view"},
     ("liang", "no_phase_fix", "t_h_t"): {"histogram", "state"},
     ("liang", "drops_rz", "t_h_t"): {"histogram", "state"},
+    ("liang", "no_pad", "clifford_2q"): {"ciphertext", "server_view"},
+    # A teleported output is random even if the stored input never was encrypted.
+    ("liang", "no_pad", "t"): {"server_view"},
+    ("epr", "no_pad", "t"): {"server_view"},
+    ("interactive", "no_pad", "t"): {"server_view"},
+    ("liang", "x_only_pad", "t"): {"server_view"},
+    ("liang", "visible_rotation", "t"): {"server_view"},
+    ("epr", "visible_rotation", "t"): {"server_view"},
+    ("clifford", "sends_key", "clifford_2q"): {"server_view"},
+    ("liang", "sends_key", "t"): {"server_view"},
+    ("epr", "sends_key", "t"): {"server_view"},
+    ("interactive", "sends_key", "t"): {"server_view"},
     ("interactive", "visible_fix", "t"): {"server_view"},
     ("interactive", "no_message_mask", "t"): {"server_view"},
     ("interactive", "reused_masks", "two_qubit"): {"server_view"},
@@ -35,6 +55,14 @@ def test_defects_are_noticed_by_the_expected_checks(case):
     design, fault, circuit = case
     errors = run_checks(design, *CIRCUITS[circuit], fault)["errors"]
     assert {c for c in CHECKS if errors[c] > TOLERANCE} == EXPECTED[case]
+
+
+@pytest.mark.parametrize("design", DESIGNS)
+def test_reusing_a_key_for_two_runs_leaks_but_fresh_keys_do_not(design):
+    n, ops = TWO_RUN_CIRCUITS[design]
+    assert max(run_checks(design, n, ops)["errors"].values()) < TOLERANCE
+    assert two_run_distance(design, n, ops, reuse=False) < TOLERANCE
+    assert two_run_distance(design, n, ops, reuse=True) > 0.4
 
 
 def test_plain_circuit_matches_qiskit():

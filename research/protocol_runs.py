@@ -39,19 +39,34 @@ _CLIFFORD = {"x", "y", "z", "h", "s", "sdg", "cx"}
 
 Op = tuple  # ("h", 0), ("cx", control, target), ("t", 1), ...
 
+DESIGNS = ("clifford", "liang", "interactive", "epr")
 FAULTS = {
     # Correctness defects
-    "cx_forgets_z": ("clifford", "CX key rule does not pass the Z mask back to the control"),
-    "no_phase_fix": ("liang", "client skips the S rotation before its Bell measurement"),
-    "drops_rz": ("liang", "client ignores the r_z measurement result"),
+    "cx_forgets_z": (("clifford",), "CX key rule does not pass the Z mask back to the control"),
+    "no_phase_fix": (("liang",), "client skips the S rotation before its Bell measurement"),
+    "drops_rz": (("liang",), "client ignores the r_z measurement result"),
     # Privacy defects
-    "x_only_pad": ("clifford", "Z masks are always 0"),
-    "shared_key": ("clifford", "every qubit is encrypted with the same key"),
-    "visible_fix": ("interactive", "server is asked for an S gate exactly when the X mask is 1"),
-    "no_message_mask": ("interactive", "the mask y that hides the client's message is always 0"),
-    "reused_masks": ("interactive", "the masks y and d of the first T gate are used for every one"),
+    "no_pad": (DESIGNS, "the input is not encrypted at all"),
+    "x_only_pad": (DESIGNS, "Z masks are always 0"),
+    "shared_key": (("clifford",), "every qubit is encrypted with the same key"),
+    "sends_key": (DESIGNS, "the server is given the final key and decrypts the output"),
+    "visible_rotation": (
+        ("liang", "epr"),
+        "server applies the client's S rotation, so it is told the X mask",
+    ),
+    "visible_fix": (
+        ("interactive",),
+        "server is asked for an S gate exactly when the X mask is 1",
+    ),
+    "no_message_mask": (
+        ("interactive",),
+        "the mask y that hides the client's message is always 0",
+    ),
+    "reused_masks": (
+        ("interactive",),
+        "the masks y and d of the first T gate are used for every one",
+    ),
 }
-DESIGNS = ("clifford", "liang", "interactive", "epr")
 
 
 class _Choices:
@@ -149,7 +164,7 @@ def ideal(ops: Sequence[Op], state: np.ndarray, n: int) -> np.ndarray:
 def _check(design: str, ops: Sequence[Op], n: int, fault: str | None) -> None:
     if design not in DESIGNS:
         raise ValueError(f"unknown design {design!r}")
-    if fault is not None and (fault not in FAULTS or FAULTS[fault][0] != design):
+    if fault is not None and (fault not in FAULTS or design not in FAULTS[fault][0]):
         raise ValueError(f"fault {fault!r} does not apply to design {design!r}")
     for name, *q in ops:
         if name not in _CLIFFORD | {"t", "tdg"}:
@@ -162,8 +177,8 @@ def _check(design: str, ops: Sequence[Op], n: int, fault: str | None) -> None:
 
 def _run(design, ops, state, n, fault, choices: _Choices, watch: bool) -> Run:
     wires = _Wires(state, range(n))
-    x = [choices.coin() for _ in range(n)]
-    z = [0 if fault == "x_only_pad" else choices.coin() for _ in range(n)]
+    x = [0 if fault == "no_pad" else choices.coin() for _ in range(n)]
+    z = [0 if fault in ("no_pad", "x_only_pad") else choices.coin() for _ in range(n)]
     if fault == "shared_key":
         x, z = [x[0]] * n, [z[0]] * n
     key = (*x, *z)
@@ -205,6 +220,9 @@ def _run(design, ops, state, n, fault, choices: _Choices, watch: bool) -> Run:
 
     def liang_measure(q, i, dagger) -> None:
         a, s, c = x[q], ("server", i), ("client", i)
+        if fault == "visible_rotation":
+            messages.append(("rotate", a))
+            look(f"{i}: rotation request")
         if a and fault != "no_phase_fix":
             wires.gate("s", s)
         wires.cx(s, c)
@@ -216,6 +234,9 @@ def _run(design, ops, state, n, fault, choices: _Choices, watch: bool) -> Run:
 
     def epr_measure(q, i, c) -> None:
         a, half = x[q], ("server", i)
+        if fault == "visible_rotation":
+            messages.append(("rotate", a))
+            look(f"{i}: rotation request")
         if a:
             wires.gate("s", half)
         wires.gate("h", half)
@@ -297,6 +318,9 @@ def _run(design, ops, state, n, fault, choices: _Choices, watch: bool) -> Run:
     encrypted = wires.reduced(list(range(n))) if watch else np.empty(0)
     for action in waiting:
         action()
+    if fault == "sends_key":
+        messages.append(("key", *x, *z))
+        look("key sent")
     for q in range(n):
         if z[q]:
             wires.gate("z", q)

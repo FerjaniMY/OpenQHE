@@ -17,9 +17,24 @@ See the [generated results](../research/results/fault-study.md).
 | Ciphertext | Averaged over keys, is the encrypted output maximally mixed? |
 | Server view | Is everything the server holds and sees independent of the input? |
 
-Three defects of the interactive T gate pass the first three checks and fail only the
-last. In each one the message that tells the server which correction to apply also
-reveals something about the key.
+## What the study shows
+
+Every design has defects that pass the first three checks and fail only the last:
+
+- **No encryption, or a weak key, in the designs with T gates.** Teleportation or the
+  auxiliary qubit makes the output random even when the input was never encrypted. The
+  readable input stays in another qubit that the server holds. A Clifford-only circuit
+  in the test set exposes this; a set made only of T-gate circuits may not.
+- **A helpful message.** The server is told a key bit so that it can apply a correction,
+  or is given the final key so that it can decrypt. This can happen when client and
+  server steps are run as one circuit on one provider.
+- **One key for two runs.** Every check on a single run passes, including the server
+  view. Only a joint view of both runs shows the leak.
+
+For the Clifford design the server holds only the data qubits. With one run and no
+messages from the client, the ciphertext check already covers its whole view, because
+the server's steps are reversible. There, only an extra message or a second run can
+hide a defect from it.
 
 ## What the server view covers
 

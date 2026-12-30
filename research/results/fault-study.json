@@ -3,12 +3,13 @@
     {
       "design": "clifford",
       "fault": null,
-      "noticed": {
-        "histogram": false,
-        "state": false,
-        "ciphertext": false,
-        "server_view": false
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [],
+        "server_view": []
       },
+      "only_server_view_on": [],
       "circuits": {
         "clifford_2q": {
           "errors": {
@@ -24,12 +25,13 @@
     {
       "design": "liang",
       "fault": null,
-      "noticed": {
-        "histogram": false,
-        "state": false,
-        "ciphertext": false,
-        "server_view": false
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [],
+        "server_view": []
       },
+      "only_server_view_on": [],
       "circuits": {
         "clifford_2q": {
           "errors": {
@@ -72,12 +74,13 @@
     {
       "design": "interactive",
       "fault": null,
-      "noticed": {
-        "histogram": false,
-        "state": false,
-        "ciphertext": false,
-        "server_view": false
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [],
+        "server_view": []
       },
+      "only_server_view_on": [],
       "circuits": {
         "clifford_2q": {
           "errors": {
@@ -102,7 +105,7 @@
             "histogram": 2.636779683484747e-16,
             "state": 0.0,
             "ciphertext": 1.1102230246251565e-16,
-            "server_view": 1.8264131311626616e-16
+            "server_view": 1.8264131311626618e-16
           },
           "trajectories": 1024
         },
@@ -111,7 +114,7 @@
             "histogram": 2.220446049250313e-16,
             "state": 0.0,
             "ciphertext": 1.1102230246251565e-16,
-            "server_view": 2.881284947052678e-16
+            "server_view": 2.8812849470526784e-16
           },
           "trajectories": 16384
         }
@@ -120,12 +123,13 @@
     {
       "design": "epr",
       "fault": null,
-      "noticed": {
-        "histogram": false,
-        "state": false,
-        "ciphertext": false,
-        "server_view": false
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [],
+        "server_view": []
       },
+      "only_server_view_on": [],
       "circuits": {
         "clifford_2q": {
           "errors": {
@@ -168,12 +172,15 @@
     {
       "design": "clifford",
       "fault": "cx_forgets_z",
-      "noticed": {
-        "histogram": false,
-        "state": true,
-        "ciphertext": false,
-        "server_view": false
+      "noticed_on": {
+        "histogram": [],
+        "state": [
+          "clifford_2q"
+        ],
+        "ciphertext": [],
+        "server_view": []
       },
+      "only_server_view_on": [],
       "circuits": {
         "clifford_2q": {
           "errors": {
@@ -189,12 +196,19 @@
     {
       "design": "liang",
       "fault": "no_phase_fix",
-      "noticed": {
-        "histogram": true,
-        "state": true,
-        "ciphertext": false,
-        "server_view": false
+      "noticed_on": {
+        "histogram": [
+          "t_h_t"
+        ],
+        "state": [
+          "t",
+          "t_h_t",
+          "two_qubit"
+        ],
+        "ciphertext": [],
+        "server_view": []
       },
+      "only_server_view_on": [],
       "circuits": {
         "clifford_2q": {
           "errors": {
@@ -237,12 +251,19 @@
     {
       "design": "liang",
       "fault": "drops_rz",
-      "noticed": {
-        "histogram": true,
-        "state": true,
-        "ciphertext": false,
-        "server_view": false
+      "noticed_on": {
+        "histogram": [
+          "t_h_t"
+        ],
+        "state": [
+          "t",
+          "t_h_t",
+          "two_qubit"
+        ],
+        "ciphertext": [],
+        "server_view": []
       },
+      "only_server_view_on": [],
       "circuits": {
         "clifford_2q": {
           "errors": {
@@ -284,13 +305,224 @@
     },
     {
       "design": "clifford",
-      "fault": "x_only_pad",
-      "noticed": {
-        "histogram": false,
-        "state": false,
-        "ciphertext": true,
-        "server_view": true
+      "fault": "no_pad",
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [
+          "clifford_2q"
+        ],
+        "server_view": [
+          "clifford_2q"
+        ]
       },
+      "only_server_view_on": [],
+      "circuits": {
+        "clifford_2q": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 0.0,
+            "ciphertext": 0.7500000000000002,
+            "server_view": 1.0000000000000009
+          },
+          "trajectories": 16
+        }
+      }
+    },
+    {
+      "design": "liang",
+      "fault": "no_pad",
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [
+          "clifford_2q"
+        ],
+        "server_view": [
+          "clifford_2q",
+          "t",
+          "t_h_t",
+          "two_qubit"
+        ]
+      },
+      "only_server_view_on": [
+        "t",
+        "t_h_t",
+        "two_qubit"
+      ],
+      "circuits": {
+        "clifford_2q": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 0.0,
+            "ciphertext": 0.7500000000000002,
+            "server_view": 1.0000000000000009
+          },
+          "trajectories": 16
+        },
+        "t": {
+          "errors": {
+            "histogram": 0.0,
+            "state": 4.440892098500626e-16,
+            "ciphertext": 2.220446049250313e-16,
+            "server_view": 1.0000000000000002
+          },
+          "trajectories": 16
+        },
+        "t_h_t": {
+          "errors": {
+            "histogram": 2.7755575615628914e-16,
+            "state": 2.220446049250313e-16,
+            "ciphertext": 3.3306690738754696e-16,
+            "server_view": 1.0000000000000002
+          },
+          "trajectories": 64
+        },
+        "two_qubit": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 4.440892098500626e-16,
+            "ciphertext": 4.440892098500626e-16,
+            "server_view": 1.0000000000000009
+          },
+          "trajectories": 256
+        }
+      }
+    },
+    {
+      "design": "interactive",
+      "fault": "no_pad",
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [
+          "clifford_2q"
+        ],
+        "server_view": [
+          "clifford_2q",
+          "t",
+          "t_h_t",
+          "two_qubit"
+        ]
+      },
+      "only_server_view_on": [
+        "t",
+        "t_h_t",
+        "two_qubit"
+      ],
+      "circuits": {
+        "clifford_2q": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 0.0,
+            "ciphertext": 0.7500000000000002,
+            "server_view": 1.0000000000000009
+          },
+          "trajectories": 16
+        },
+        "t": {
+          "errors": {
+            "histogram": 0.0,
+            "state": 0.0,
+            "ciphertext": 1.1102230246251565e-16,
+            "server_view": 1.0000000000000002
+          },
+          "trajectories": 32
+        },
+        "t_h_t": {
+          "errors": {
+            "histogram": 2.3592239273284576e-16,
+            "state": 0.0,
+            "ciphertext": 2.220446049250313e-16,
+            "server_view": 1.0000000000000004
+          },
+          "trajectories": 256
+        },
+        "two_qubit": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 0.0,
+            "ciphertext": 3.0531133177191815e-16,
+            "server_view": 1.0000000000000009
+          },
+          "trajectories": 1024
+        }
+      }
+    },
+    {
+      "design": "epr",
+      "fault": "no_pad",
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [
+          "clifford_2q"
+        ],
+        "server_view": [
+          "clifford_2q",
+          "t",
+          "t_h_t",
+          "two_qubit"
+        ]
+      },
+      "only_server_view_on": [
+        "t",
+        "t_h_t",
+        "two_qubit"
+      ],
+      "circuits": {
+        "clifford_2q": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 0.0,
+            "ciphertext": 0.7500000000000002,
+            "server_view": 1.0000000000000009
+          },
+          "trajectories": 16
+        },
+        "t": {
+          "errors": {
+            "histogram": 0.0,
+            "state": 2.220446049250313e-16,
+            "ciphertext": 1.1102230246251565e-16,
+            "server_view": 1.0000000000000002
+          },
+          "trajectories": 16
+        },
+        "t_h_t": {
+          "errors": {
+            "histogram": 1.942890293094024e-16,
+            "state": 0.0,
+            "ciphertext": 4.440892098500626e-16,
+            "server_view": 1.0000000000000009
+          },
+          "trajectories": 64
+        },
+        "two_qubit": {
+          "errors": {
+            "histogram": 1.6653345369377348e-16,
+            "state": 0.0,
+            "ciphertext": 3.885780586188048e-16,
+            "server_view": 1.000000000000001
+          },
+          "trajectories": 256
+        }
+      }
+    },
+    {
+      "design": "clifford",
+      "fault": "x_only_pad",
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [
+          "clifford_2q"
+        ],
+        "server_view": [
+          "clifford_2q"
+        ]
+      },
+      "only_server_view_on": [],
       "circuits": {
         "clifford_2q": {
           "errors": {
@@ -304,14 +536,199 @@
       }
     },
     {
+      "design": "liang",
+      "fault": "x_only_pad",
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [
+          "clifford_2q"
+        ],
+        "server_view": [
+          "clifford_2q",
+          "t",
+          "t_h_t",
+          "two_qubit"
+        ]
+      },
+      "only_server_view_on": [
+        "t",
+        "t_h_t",
+        "two_qubit"
+      ],
+      "circuits": {
+        "clifford_2q": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 0.0,
+            "ciphertext": 0.7500000000000002,
+            "server_view": 0.7500000000000004
+          },
+          "trajectories": 64
+        },
+        "t": {
+          "errors": {
+            "histogram": 0.0,
+            "state": 4.440892098500626e-16,
+            "ciphertext": 2.220446049250313e-16,
+            "server_view": 0.5000000000000002
+          },
+          "trajectories": 32
+        },
+        "t_h_t": {
+          "errors": {
+            "histogram": 2.498001805406602e-16,
+            "state": 2.220446049250313e-16,
+            "ciphertext": 1.1102230246251565e-16,
+            "server_view": 0.5000000000000001
+          },
+          "trajectories": 128
+        },
+        "two_qubit": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 4.440892098500626e-16,
+            "ciphertext": 1.1102230246251565e-16,
+            "server_view": 0.7500000000000001
+          },
+          "trajectories": 1024
+        }
+      }
+    },
+    {
+      "design": "interactive",
+      "fault": "x_only_pad",
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [
+          "clifford_2q"
+        ],
+        "server_view": [
+          "clifford_2q",
+          "t",
+          "t_h_t",
+          "two_qubit"
+        ]
+      },
+      "only_server_view_on": [
+        "t",
+        "t_h_t",
+        "two_qubit"
+      ],
+      "circuits": {
+        "clifford_2q": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 0.0,
+            "ciphertext": 0.7500000000000002,
+            "server_view": 0.7500000000000004
+          },
+          "trajectories": 64
+        },
+        "t": {
+          "errors": {
+            "histogram": 0.0,
+            "state": 2.220446049250313e-16,
+            "ciphertext": 1.1102230246251565e-16,
+            "server_view": 0.5000000000000002
+          },
+          "trajectories": 64
+        },
+        "t_h_t": {
+          "errors": {
+            "histogram": 2.636779683484747e-16,
+            "state": 0.0,
+            "ciphertext": 1.1102230246251565e-16,
+            "server_view": 0.5000000000000011
+          },
+          "trajectories": 512
+        },
+        "two_qubit": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 0.0,
+            "ciphertext": 1.1102230246251565e-16,
+            "server_view": 0.7500000000000029
+          },
+          "trajectories": 4096
+        }
+      }
+    },
+    {
+      "design": "epr",
+      "fault": "x_only_pad",
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [
+          "clifford_2q"
+        ],
+        "server_view": [
+          "clifford_2q",
+          "t",
+          "t_h_t",
+          "two_qubit"
+        ]
+      },
+      "only_server_view_on": [
+        "t",
+        "t_h_t",
+        "two_qubit"
+      ],
+      "circuits": {
+        "clifford_2q": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 0.0,
+            "ciphertext": 0.7500000000000002,
+            "server_view": 0.7500000000000004
+          },
+          "trajectories": 64
+        },
+        "t": {
+          "errors": {
+            "histogram": 0.0,
+            "state": 2.220446049250313e-16,
+            "ciphertext": 1.1102230246251565e-16,
+            "server_view": 0.5000000000000002
+          },
+          "trajectories": 32
+        },
+        "t_h_t": {
+          "errors": {
+            "histogram": 1.942890293094024e-16,
+            "state": 0.0,
+            "ciphertext": 3.3306690738754696e-16,
+            "server_view": 0.5000000000000007
+          },
+          "trajectories": 128
+        },
+        "two_qubit": {
+          "errors": {
+            "histogram": 2.7755575615628914e-16,
+            "state": 0.0,
+            "ciphertext": 2.7755575615628914e-16,
+            "server_view": 0.7500000000000009
+          },
+          "trajectories": 1024
+        }
+      }
+    },
+    {
       "design": "clifford",
       "fault": "shared_key",
-      "noticed": {
-        "histogram": false,
-        "state": false,
-        "ciphertext": true,
-        "server_view": true
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [
+          "clifford_2q"
+        ],
+        "server_view": [
+          "clifford_2q"
+        ]
       },
+      "only_server_view_on": [],
       "circuits": {
         "clifford_2q": {
           "errors": {
@@ -325,14 +742,340 @@
       }
     },
     {
+      "design": "clifford",
+      "fault": "sends_key",
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [],
+        "server_view": [
+          "clifford_2q"
+        ]
+      },
+      "only_server_view_on": [
+        "clifford_2q"
+      ],
+      "circuits": {
+        "clifford_2q": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 0.0,
+            "ciphertext": 2.2204460492503128e-16,
+            "server_view": 1.0000000000000004
+          },
+          "trajectories": 256
+        }
+      }
+    },
+    {
+      "design": "liang",
+      "fault": "sends_key",
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [],
+        "server_view": [
+          "clifford_2q",
+          "t",
+          "t_h_t",
+          "two_qubit"
+        ]
+      },
+      "only_server_view_on": [
+        "clifford_2q",
+        "t",
+        "t_h_t",
+        "two_qubit"
+      ],
+      "circuits": {
+        "clifford_2q": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 0.0,
+            "ciphertext": 2.2204460492503128e-16,
+            "server_view": 1.0000000000000004
+          },
+          "trajectories": 256
+        },
+        "t": {
+          "errors": {
+            "histogram": 0.0,
+            "state": 4.440892098500626e-16,
+            "ciphertext": 1.1102230246251565e-16,
+            "server_view": 1.0
+          },
+          "trajectories": 64
+        },
+        "t_h_t": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 2.220446049250313e-16,
+            "ciphertext": 1.6653345369377353e-16,
+            "server_view": 1.0000000000000004
+          },
+          "trajectories": 256
+        },
+        "two_qubit": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 4.440892098500626e-16,
+            "ciphertext": 5.551115123125783e-17,
+            "server_view": 1.0000000000000004
+          },
+          "trajectories": 4096
+        }
+      }
+    },
+    {
+      "design": "interactive",
+      "fault": "sends_key",
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [],
+        "server_view": [
+          "clifford_2q",
+          "t",
+          "t_h_t",
+          "two_qubit"
+        ]
+      },
+      "only_server_view_on": [
+        "clifford_2q",
+        "t",
+        "t_h_t",
+        "two_qubit"
+      ],
+      "circuits": {
+        "clifford_2q": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 0.0,
+            "ciphertext": 2.2204460492503128e-16,
+            "server_view": 1.0000000000000004
+          },
+          "trajectories": 256
+        },
+        "t": {
+          "errors": {
+            "histogram": 0.0,
+            "state": 2.220446049250313e-16,
+            "ciphertext": 1.1102230246251565e-16,
+            "server_view": 1.0000000000000002
+          },
+          "trajectories": 128
+        },
+        "t_h_t": {
+          "errors": {
+            "histogram": 2.636779683484747e-16,
+            "state": 0.0,
+            "ciphertext": 1.1102230246251565e-16,
+            "server_view": 1.0000000000000002
+          },
+          "trajectories": 1024
+        },
+        "two_qubit": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 0.0,
+            "ciphertext": 1.1102230246251565e-16,
+            "server_view": 1.0000000000000002
+          },
+          "trajectories": 16384
+        }
+      }
+    },
+    {
+      "design": "epr",
+      "fault": "sends_key",
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [],
+        "server_view": [
+          "clifford_2q",
+          "t",
+          "t_h_t",
+          "two_qubit"
+        ]
+      },
+      "only_server_view_on": [
+        "clifford_2q",
+        "t",
+        "t_h_t",
+        "two_qubit"
+      ],
+      "circuits": {
+        "clifford_2q": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 0.0,
+            "ciphertext": 2.2204460492503128e-16,
+            "server_view": 1.0000000000000004
+          },
+          "trajectories": 256
+        },
+        "t": {
+          "errors": {
+            "histogram": 0.0,
+            "state": 2.220446049250313e-16,
+            "ciphertext": 2.220446049250313e-16,
+            "server_view": 1.0000000000000002
+          },
+          "trajectories": 64
+        },
+        "t_h_t": {
+          "errors": {
+            "histogram": 3.0531133177191805e-16,
+            "state": 0.0,
+            "ciphertext": 1.1102230246251565e-16,
+            "server_view": 1.0000000000000004
+          },
+          "trajectories": 256
+        },
+        "two_qubit": {
+          "errors": {
+            "histogram": 2.7755575615628914e-16,
+            "state": 0.0,
+            "ciphertext": 1.1102230246251565e-16,
+            "server_view": 1.0000000000000004
+          },
+          "trajectories": 4096
+        }
+      }
+    },
+    {
+      "design": "liang",
+      "fault": "visible_rotation",
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [],
+        "server_view": [
+          "t",
+          "t_h_t",
+          "two_qubit"
+        ]
+      },
+      "only_server_view_on": [
+        "t",
+        "t_h_t",
+        "two_qubit"
+      ],
+      "circuits": {
+        "clifford_2q": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 0.0,
+            "ciphertext": 2.2204460492503128e-16,
+            "server_view": 1.1102230246251565e-16
+          },
+          "trajectories": 256
+        },
+        "t": {
+          "errors": {
+            "histogram": 0.0,
+            "state": 4.440892098500626e-16,
+            "ciphertext": 1.1102230246251565e-16,
+            "server_view": 1.0000000000000002
+          },
+          "trajectories": 64
+        },
+        "t_h_t": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 2.220446049250313e-16,
+            "ciphertext": 1.6653345369377353e-16,
+            "server_view": 0.9999999999999996
+          },
+          "trajectories": 256
+        },
+        "two_qubit": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 4.440892098500626e-16,
+            "ciphertext": 5.551115123125783e-17,
+            "server_view": 0.9999999999999998
+          },
+          "trajectories": 4096
+        }
+      }
+    },
+    {
+      "design": "epr",
+      "fault": "visible_rotation",
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [],
+        "server_view": [
+          "t",
+          "t_h_t",
+          "two_qubit"
+        ]
+      },
+      "only_server_view_on": [
+        "t",
+        "t_h_t",
+        "two_qubit"
+      ],
+      "circuits": {
+        "clifford_2q": {
+          "errors": {
+            "histogram": 2.220446049250313e-16,
+            "state": 0.0,
+            "ciphertext": 2.2204460492503128e-16,
+            "server_view": 1.1102230246251565e-16
+          },
+          "trajectories": 256
+        },
+        "t": {
+          "errors": {
+            "histogram": 0.0,
+            "state": 2.220446049250313e-16,
+            "ciphertext": 2.220446049250313e-16,
+            "server_view": 1.0000000000000002
+          },
+          "trajectories": 64
+        },
+        "t_h_t": {
+          "errors": {
+            "histogram": 3.0531133177191805e-16,
+            "state": 0.0,
+            "ciphertext": 1.1102230246251565e-16,
+            "server_view": 1.0000000000000004
+          },
+          "trajectories": 256
+        },
+        "two_qubit": {
+          "errors": {
+            "histogram": 2.7755575615628914e-16,
+            "state": 0.0,
+            "ciphertext": 1.1102230246251565e-16,
+            "server_view": 1.0000000000000007
+          },
+          "trajectories": 4096
+        }
+      }
+    },
+    {
       "design": "interactive",
       "fault": "visible_fix",
-      "noticed": {
-        "histogram": false,
-        "state": false,
-        "ciphertext": false,
-        "server_view": true
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [],
+        "server_view": [
+          "t",
+          "t_h_t",
+          "two_qubit"
+        ]
       },
+      "only_server_view_on": [
+        "t",
+        "t_h_t",
+        "two_qubit"
+      ],
       "circuits": {
         "clifford_2q": {
           "errors": {
@@ -375,12 +1118,21 @@
     {
       "design": "interactive",
       "fault": "no_message_mask",
-      "noticed": {
-        "histogram": false,
-        "state": false,
-        "ciphertext": false,
-        "server_view": true
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [],
+        "server_view": [
+          "t",
+          "t_h_t",
+          "two_qubit"
+        ]
       },
+      "only_server_view_on": [
+        "t",
+        "t_h_t",
+        "two_qubit"
+      ],
       "circuits": {
         "clifford_2q": {
           "errors": {
@@ -423,12 +1175,17 @@
     {
       "design": "interactive",
       "fault": "reused_masks",
-      "noticed": {
-        "histogram": false,
-        "state": false,
-        "ciphertext": false,
-        "server_view": true
+      "noticed_on": {
+        "histogram": [],
+        "state": [],
+        "ciphertext": [],
+        "server_view": [
+          "two_qubit"
+        ]
       },
+      "only_server_view_on": [
+        "two_qubit"
+      ],
       "circuits": {
         "clifford_2q": {
           "errors": {
@@ -467,6 +1224,28 @@
           "trajectories": 4096
         }
       }
+    }
+  ],
+  "key_reuse": [
+    {
+      "design": "clifford",
+      "fresh_keys": 2.220446049250313e-16,
+      "reused_key": 1.0000000000000004
+    },
+    {
+      "design": "liang",
+      "fresh_keys": 2.220446049250313e-16,
+      "reused_key": 1.0000000000000004
+    },
+    {
+      "design": "interactive",
+      "fresh_keys": 2.220446049250313e-16,
+      "reused_key": 1.0000000000000004
+    },
+    {
+      "design": "epr",
+      "fresh_keys": 2.2204460492503155e-16,
+      "reused_key": 1.0000000000000016
     }
   ],
   "costs": [

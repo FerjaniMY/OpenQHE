@@ -1,0 +1,4926 @@
+{
+  "schema_version": 2,
+  "execution": "Local, ideal, noise-free statevector simulation. No quantum hardware.",
+  "exact": {
+    "settings": {
+      "samples": 5,
+      "seed": 2026,
+      "tolerance": 1e-10
+    },
+    "protocols": {
+      "qotp/clifford": {
+        "title": "QOTP Clifford scheme (installed SDK)",
+        "client_phase": "key update and decryption"
+      },
+      "liang/deferred-reference": {
+        "title": "Liang deferred T/T-dagger (research reference)",
+        "client_phase": "exhaustive decryption of all 4^T measurement branches"
+      }
+    },
+    "workloads": [
+      {
+        "name": "bell_2q",
+        "description": "Bell state preparation",
+        "counts": {
+          "qubits": 2,
+          "gates": 2,
+          "gate_counts": {
+            "cx": 1,
+            "h": 1
+          },
+          "two_qubit_gates": 1,
+          "t_count": 0,
+          "depth": 2,
+          "t_depth": 0
+        },
+        "instructions": [
+          [
+            "h",
+            [
+              0
+            ]
+          ],
+          [
+            "cx",
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "ghz_5q",
+        "description": "Five-qubit GHZ preparation",
+        "counts": {
+          "qubits": 5,
+          "gates": 5,
+          "gate_counts": {
+            "cx": 4,
+            "h": 1
+          },
+          "two_qubit_gates": 4,
+          "t_count": 0,
+          "depth": 5,
+          "t_depth": 0
+        },
+        "instructions": [
+          [
+            "h",
+            [
+              0
+            ]
+          ],
+          [
+            "cx",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "cx",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "cx",
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            "cx",
+            [
+              3,
+              4
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "clifford_3q",
+        "description": "Seeded random Clifford, 30 gates",
+        "counts": {
+          "qubits": 3,
+          "gates": 30,
+          "gate_counts": {
+            "cx": 3,
+            "cz": 2,
+            "h": 4,
+            "s": 1,
+            "sdg": 6,
+            "swap": 1,
+            "x": 5,
+            "y": 6,
+            "z": 2
+          },
+          "two_qubit_gates": 6,
+          "t_count": 0,
+          "depth": 16,
+          "t_depth": 0
+        },
+        "instructions": [
+          [
+            "sdg",
+            [
+              0
+            ]
+          ],
+          [
+            "x",
+            [
+              1
+            ]
+          ],
+          [
+            "x",
+            [
+              2
+            ]
+          ],
+          [
+            "sdg",
+            [
+              1
+            ]
+          ],
+          [
+            "cz",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              1
+            ]
+          ],
+          [
+            "sdg",
+            [
+              0
+            ]
+          ],
+          [
+            "cx",
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            "y",
+            [
+              1
+            ]
+          ],
+          [
+            "swap",
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            "x",
+            [
+              0
+            ]
+          ],
+          [
+            "y",
+            [
+              2
+            ]
+          ],
+          [
+            "x",
+            [
+              2
+            ]
+          ],
+          [
+            "x",
+            [
+              1
+            ]
+          ],
+          [
+            "h",
+            [
+              1
+            ]
+          ],
+          [
+            "cz",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "y",
+            [
+              0
+            ]
+          ],
+          [
+            "y",
+            [
+              2
+            ]
+          ],
+          [
+            "y",
+            [
+              0
+            ]
+          ],
+          [
+            "sdg",
+            [
+              0
+            ]
+          ],
+          [
+            "z",
+            [
+              2
+            ]
+          ],
+          [
+            "s",
+            [
+              2
+            ]
+          ],
+          [
+            "y",
+            [
+              2
+            ]
+          ],
+          [
+            "cx",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "cx",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "sdg",
+            [
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              1
+            ]
+          ],
+          [
+            "z",
+            [
+              1
+            ]
+          ],
+          [
+            "h",
+            [
+              2
+            ]
+          ],
+          [
+            "sdg",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "clifford_8q",
+        "description": "Seeded random Clifford, 80 gates",
+        "counts": {
+          "qubits": 8,
+          "gates": 80,
+          "gate_counts": {
+            "cx": 5,
+            "cz": 12,
+            "h": 8,
+            "s": 10,
+            "sdg": 6,
+            "swap": 7,
+            "x": 13,
+            "y": 5,
+            "z": 14
+          },
+          "two_qubit_gates": 24,
+          "t_count": 0,
+          "depth": 25,
+          "t_depth": 0
+        },
+        "instructions": [
+          [
+            "x",
+            [
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              4
+            ]
+          ],
+          [
+            "z",
+            [
+              3
+            ]
+          ],
+          [
+            "cz",
+            [
+              5,
+              7
+            ]
+          ],
+          [
+            "s",
+            [
+              4
+            ]
+          ],
+          [
+            "sdg",
+            [
+              4
+            ]
+          ],
+          [
+            "s",
+            [
+              0
+            ]
+          ],
+          [
+            "swap",
+            [
+              2,
+              6
+            ]
+          ],
+          [
+            "sdg",
+            [
+              3
+            ]
+          ],
+          [
+            "z",
+            [
+              3
+            ]
+          ],
+          [
+            "cx",
+            [
+              6,
+              2
+            ]
+          ],
+          [
+            "z",
+            [
+              0
+            ]
+          ],
+          [
+            "cz",
+            [
+              5,
+              3
+            ]
+          ],
+          [
+            "s",
+            [
+              5
+            ]
+          ],
+          [
+            "h",
+            [
+              4
+            ]
+          ],
+          [
+            "s",
+            [
+              1
+            ]
+          ],
+          [
+            "z",
+            [
+              2
+            ]
+          ],
+          [
+            "x",
+            [
+              3
+            ]
+          ],
+          [
+            "z",
+            [
+              6
+            ]
+          ],
+          [
+            "h",
+            [
+              1
+            ]
+          ],
+          [
+            "x",
+            [
+              3
+            ]
+          ],
+          [
+            "x",
+            [
+              2
+            ]
+          ],
+          [
+            "sdg",
+            [
+              4
+            ]
+          ],
+          [
+            "y",
+            [
+              5
+            ]
+          ],
+          [
+            "z",
+            [
+              4
+            ]
+          ],
+          [
+            "x",
+            [
+              4
+            ]
+          ],
+          [
+            "s",
+            [
+              1
+            ]
+          ],
+          [
+            "cz",
+            [
+              5,
+              4
+            ]
+          ],
+          [
+            "cz",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "x",
+            [
+              6
+            ]
+          ],
+          [
+            "h",
+            [
+              0
+            ]
+          ],
+          [
+            "y",
+            [
+              4
+            ]
+          ],
+          [
+            "x",
+            [
+              0
+            ]
+          ],
+          [
+            "cz",
+            [
+              6,
+              4
+            ]
+          ],
+          [
+            "cz",
+            [
+              3,
+              4
+            ]
+          ],
+          [
+            "swap",
+            [
+              0,
+              6
+            ]
+          ],
+          [
+            "cx",
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            "z",
+            [
+              3
+            ]
+          ],
+          [
+            "s",
+            [
+              6
+            ]
+          ],
+          [
+            "h",
+            [
+              2
+            ]
+          ],
+          [
+            "cz",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "h",
+            [
+              0
+            ]
+          ],
+          [
+            "s",
+            [
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              0
+            ]
+          ],
+          [
+            "x",
+            [
+              1
+            ]
+          ],
+          [
+            "h",
+            [
+              4
+            ]
+          ],
+          [
+            "y",
+            [
+              3
+            ]
+          ],
+          [
+            "z",
+            [
+              4
+            ]
+          ],
+          [
+            "s",
+            [
+              6
+            ]
+          ],
+          [
+            "swap",
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            "y",
+            [
+              2
+            ]
+          ],
+          [
+            "cx",
+            [
+              3,
+              6
+            ]
+          ],
+          [
+            "cz",
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            "x",
+            [
+              5
+            ]
+          ],
+          [
+            "swap",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "sdg",
+            [
+              5
+            ]
+          ],
+          [
+            "z",
+            [
+              7
+            ]
+          ],
+          [
+            "x",
+            [
+              1
+            ]
+          ],
+          [
+            "s",
+            [
+              7
+            ]
+          ],
+          [
+            "z",
+            [
+              4
+            ]
+          ],
+          [
+            "x",
+            [
+              0
+            ]
+          ],
+          [
+            "cz",
+            [
+              4,
+              1
+            ]
+          ],
+          [
+            "x",
+            [
+              5
+            ]
+          ],
+          [
+            "cx",
+            [
+              7,
+              1
+            ]
+          ],
+          [
+            "cx",
+            [
+              1,
+              6
+            ]
+          ],
+          [
+            "s",
+            [
+              2
+            ]
+          ],
+          [
+            "z",
+            [
+              6
+            ]
+          ],
+          [
+            "swap",
+            [
+              2,
+              6
+            ]
+          ],
+          [
+            "y",
+            [
+              0
+            ]
+          ],
+          [
+            "cz",
+            [
+              4,
+              3
+            ]
+          ],
+          [
+            "sdg",
+            [
+              3
+            ]
+          ],
+          [
+            "z",
+            [
+              7
+            ]
+          ],
+          [
+            "swap",
+            [
+              0,
+              7
+            ]
+          ],
+          [
+            "cz",
+            [
+              6,
+              5
+            ]
+          ],
+          [
+            "cz",
+            [
+              0,
+              7
+            ]
+          ],
+          [
+            "x",
+            [
+              3
+            ]
+          ],
+          [
+            "sdg",
+            [
+              4
+            ]
+          ],
+          [
+            "z",
+            [
+              5
+            ]
+          ],
+          [
+            "z",
+            [
+              1
+            ]
+          ],
+          [
+            "swap",
+            [
+              0,
+              6
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "clifford_t_2q_1t",
+        "description": "Seeded Clifford blocks with 1 T/T-dagger",
+        "counts": {
+          "qubits": 2,
+          "gates": 11,
+          "gate_counts": {
+            "cx": 1,
+            "cz": 1,
+            "s": 2,
+            "sdg": 1,
+            "swap": 2,
+            "tdg": 1,
+            "z": 3
+          },
+          "two_qubit_gates": 4,
+          "t_count": 1,
+          "depth": 9,
+          "t_depth": 1
+        },
+        "instructions": [
+          [
+            "sdg",
+            [
+              0
+            ]
+          ],
+          [
+            "s",
+            [
+              0
+            ]
+          ],
+          [
+            "swap",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "cx",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "cz",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "tdg",
+            [
+              1
+            ]
+          ],
+          [
+            "z",
+            [
+              0
+            ]
+          ],
+          [
+            "z",
+            [
+              0
+            ]
+          ],
+          [
+            "swap",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "z",
+            [
+              1
+            ]
+          ],
+          [
+            "s",
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "clifford_t_2q_2t",
+        "description": "Seeded Clifford blocks with 2 T/T-dagger",
+        "counts": {
+          "qubits": 2,
+          "gates": 17,
+          "gate_counts": {
+            "cx": 1,
+            "cz": 1,
+            "s": 2,
+            "sdg": 3,
+            "swap": 3,
+            "t": 2,
+            "x": 2,
+            "y": 2,
+            "z": 1
+          },
+          "two_qubit_gates": 5,
+          "t_count": 2,
+          "depth": 15,
+          "t_depth": 2
+        },
+        "instructions": [
+          [
+            "s",
+            [
+              0
+            ]
+          ],
+          [
+            "x",
+            [
+              0
+            ]
+          ],
+          [
+            "sdg",
+            [
+              1
+            ]
+          ],
+          [
+            "sdg",
+            [
+              0
+            ]
+          ],
+          [
+            "s",
+            [
+              0
+            ]
+          ],
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "sdg",
+            [
+              0
+            ]
+          ],
+          [
+            "y",
+            [
+              1
+            ]
+          ],
+          [
+            "swap",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "swap",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "cz",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "t",
+            [
+              1
+            ]
+          ],
+          [
+            "z",
+            [
+              1
+            ]
+          ],
+          [
+            "swap",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "x",
+            [
+              1
+            ]
+          ],
+          [
+            "y",
+            [
+              1
+            ]
+          ],
+          [
+            "cx",
+            [
+              1,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "clifford_t_2q_3t",
+        "description": "Seeded Clifford blocks with 3 T/T-dagger",
+        "counts": {
+          "qubits": 2,
+          "gates": 23,
+          "gate_counts": {
+            "cx": 1,
+            "cz": 2,
+            "h": 1,
+            "s": 3,
+            "sdg": 3,
+            "swap": 4,
+            "t": 3,
+            "x": 5,
+            "z": 1
+          },
+          "two_qubit_gates": 7,
+          "t_count": 3,
+          "depth": 18,
+          "t_depth": 3
+        },
+        "instructions": [
+          [
+            "sdg",
+            [
+              0
+            ]
+          ],
+          [
+            "swap",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "swap",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "x",
+            [
+              0
+            ]
+          ],
+          [
+            "z",
+            [
+              0
+            ]
+          ],
+          [
+            "t",
+            [
+              1
+            ]
+          ],
+          [
+            "cz",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "swap",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "s",
+            [
+              0
+            ]
+          ],
+          [
+            "cz",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "swap",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "sdg",
+            [
+              1
+            ]
+          ],
+          [
+            "cx",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "x",
+            [
+              1
+            ]
+          ],
+          [
+            "h",
+            [
+              1
+            ]
+          ],
+          [
+            "sdg",
+            [
+              1
+            ]
+          ],
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "s",
+            [
+              0
+            ]
+          ],
+          [
+            "x",
+            [
+              1
+            ]
+          ],
+          [
+            "x",
+            [
+              1
+            ]
+          ],
+          [
+            "x",
+            [
+              0
+            ]
+          ],
+          [
+            "s",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "clifford_t_2q_4t",
+        "description": "Seeded Clifford blocks with 4 T/T-dagger",
+        "counts": {
+          "qubits": 2,
+          "gates": 29,
+          "gate_counts": {
+            "cx": 5,
+            "cz": 3,
+            "h": 2,
+            "s": 2,
+            "sdg": 1,
+            "swap": 4,
+            "t": 3,
+            "tdg": 1,
+            "x": 5,
+            "y": 1,
+            "z": 2
+          },
+          "two_qubit_gates": 12,
+          "t_count": 4,
+          "depth": 26,
+          "t_depth": 4
+        },
+        "instructions": [
+          [
+            "cx",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "swap",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "s",
+            [
+              0
+            ]
+          ],
+          [
+            "z",
+            [
+              1
+            ]
+          ],
+          [
+            "y",
+            [
+              0
+            ]
+          ],
+          [
+            "tdg",
+            [
+              0
+            ]
+          ],
+          [
+            "x",
+            [
+              0
+            ]
+          ],
+          [
+            "x",
+            [
+              1
+            ]
+          ],
+          [
+            "cx",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "z",
+            [
+              1
+            ]
+          ],
+          [
+            "cz",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "cx",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              0
+            ]
+          ],
+          [
+            "swap",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "cz",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "cx",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "x",
+            [
+              1
+            ]
+          ],
+          [
+            "x",
+            [
+              0
+            ]
+          ],
+          [
+            "swap",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "s",
+            [
+              0
+            ]
+          ],
+          [
+            "cx",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "t",
+            [
+              1
+            ]
+          ],
+          [
+            "cz",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "x",
+            [
+              1
+            ]
+          ],
+          [
+            "sdg",
+            [
+              1
+            ]
+          ],
+          [
+            "swap",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "clifford_t_2q_5t",
+        "description": "Seeded Clifford blocks with 5 T/T-dagger",
+        "counts": {
+          "qubits": 2,
+          "gates": 35,
+          "gate_counts": {
+            "cx": 2,
+            "cz": 4,
+            "h": 3,
+            "s": 4,
+            "sdg": 4,
+            "swap": 2,
+            "t": 2,
+            "tdg": 3,
+            "x": 5,
+            "y": 5,
+            "z": 1
+          },
+          "two_qubit_gates": 8,
+          "t_count": 5,
+          "depth": 27,
+          "t_depth": 5
+        },
+        "instructions": [
+          [
+            "y",
+            [
+              0
+            ]
+          ],
+          [
+            "y",
+            [
+              1
+            ]
+          ],
+          [
+            "x",
+            [
+              0
+            ]
+          ],
+          [
+            "cz",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "h",
+            [
+              0
+            ]
+          ],
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "sdg",
+            [
+              0
+            ]
+          ],
+          [
+            "z",
+            [
+              0
+            ]
+          ],
+          [
+            "s",
+            [
+              0
+            ]
+          ],
+          [
+            "cx",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "s",
+            [
+              1
+            ]
+          ],
+          [
+            "tdg",
+            [
+              1
+            ]
+          ],
+          [
+            "s",
+            [
+              1
+            ]
+          ],
+          [
+            "x",
+            [
+              0
+            ]
+          ],
+          [
+            "swap",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "h",
+            [
+              1
+            ]
+          ],
+          [
+            "cz",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "tdg",
+            [
+              0
+            ]
+          ],
+          [
+            "x",
+            [
+              0
+            ]
+          ],
+          [
+            "y",
+            [
+              1
+            ]
+          ],
+          [
+            "x",
+            [
+              1
+            ]
+          ],
+          [
+            "y",
+            [
+              1
+            ]
+          ],
+          [
+            "y",
+            [
+              0
+            ]
+          ],
+          [
+            "tdg",
+            [
+              0
+            ]
+          ],
+          [
+            "cz",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "sdg",
+            [
+              0
+            ]
+          ],
+          [
+            "s",
+            [
+              1
+            ]
+          ],
+          [
+            "cx",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "x",
+            [
+              1
+            ]
+          ],
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              1
+            ]
+          ],
+          [
+            "sdg",
+            [
+              0
+            ]
+          ],
+          [
+            "sdg",
+            [
+              1
+            ]
+          ],
+          [
+            "cz",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "swap",
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "clifford_t_4q_3t",
+        "description": "Wider circuit with 3 T/T-dagger",
+        "counts": {
+          "qubits": 4,
+          "gates": 35,
+          "gate_counts": {
+            "cx": 3,
+            "cz": 6,
+            "h": 4,
+            "s": 3,
+            "sdg": 3,
+            "swap": 4,
+            "t": 2,
+            "tdg": 1,
+            "x": 4,
+            "y": 1,
+            "z": 4
+          },
+          "two_qubit_gates": 13,
+          "t_count": 3,
+          "depth": 24,
+          "t_depth": 3
+        },
+        "instructions": [
+          [
+            "sdg",
+            [
+              0
+            ]
+          ],
+          [
+            "x",
+            [
+              0
+            ]
+          ],
+          [
+            "cz",
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            "cz",
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            "y",
+            [
+              0
+            ]
+          ],
+          [
+            "sdg",
+            [
+              2
+            ]
+          ],
+          [
+            "swap",
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            "z",
+            [
+              3
+            ]
+          ],
+          [
+            "t",
+            [
+              1
+            ]
+          ],
+          [
+            "cx",
+            [
+              3,
+              0
+            ]
+          ],
+          [
+            "s",
+            [
+              3
+            ]
+          ],
+          [
+            "h",
+            [
+              1
+            ]
+          ],
+          [
+            "cx",
+            [
+              3,
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              3
+            ]
+          ],
+          [
+            "z",
+            [
+              3
+            ]
+          ],
+          [
+            "swap",
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            "z",
+            [
+              2
+            ]
+          ],
+          [
+            "t",
+            [
+              1
+            ]
+          ],
+          [
+            "cz",
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            "cz",
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            "h",
+            [
+              1
+            ]
+          ],
+          [
+            "x",
+            [
+              1
+            ]
+          ],
+          [
+            "sdg",
+            [
+              0
+            ]
+          ],
+          [
+            "s",
+            [
+              3
+            ]
+          ],
+          [
+            "cz",
+            [
+              3,
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              3
+            ]
+          ],
+          [
+            "tdg",
+            [
+              1
+            ]
+          ],
+          [
+            "z",
+            [
+              3
+            ]
+          ],
+          [
+            "swap",
+            [
+              3,
+              0
+            ]
+          ],
+          [
+            "cx",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "s",
+            [
+              2
+            ]
+          ],
+          [
+            "swap",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "x",
+            [
+              0
+            ]
+          ],
+          [
+            "cz",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "x",
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "t_ladder_1q_5t",
+        "description": "(T, H) repeated 5 times",
+        "counts": {
+          "qubits": 1,
+          "gates": 10,
+          "gate_counts": {
+            "h": 5,
+            "t": 5
+          },
+          "two_qubit_gates": 0,
+          "t_count": 5,
+          "depth": 10,
+          "t_depth": 5
+        },
+        "instructions": [
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              0
+            ]
+          ],
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              0
+            ]
+          ],
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              0
+            ]
+          ],
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              0
+            ]
+          ],
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "t_ladder_1q_6t",
+        "description": "(T, H) repeated 6 times; one past the decryption cap",
+        "counts": {
+          "qubits": 1,
+          "gates": 12,
+          "gate_counts": {
+            "h": 6,
+            "t": 6
+          },
+          "two_qubit_gates": 0,
+          "t_count": 6,
+          "depth": 12,
+          "t_depth": 6
+        },
+        "instructions": [
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              0
+            ]
+          ],
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              0
+            ]
+          ],
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              0
+            ]
+          ],
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              0
+            ]
+          ],
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              0
+            ]
+          ],
+          [
+            "t",
+            [
+              0
+            ]
+          ],
+          [
+            "h",
+            [
+              0
+            ]
+          ]
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "workload": "bell_2q",
+        "protocol": "qotp/clifford",
+        "status": "passed",
+        "reason": null,
+        "costs": {
+          "bell_pairs": 0,
+          "server_qubits": 2,
+          "server_gates": 2,
+          "client_qubits_held_during_evaluation": 0,
+          "qubits_sent_to_server": 2,
+          "qubits_returned_to_client": 2,
+          "bell_setup_qubits_sent": 0,
+          "bell_setup_gates": 0,
+          "client_measurement_gates_max": 0,
+          "client_measured_qubits": 0,
+          "client_ordered_measurement_steps": 0,
+          "client_pauli_gates_max": 8,
+          "client_key_update_gates_replayed": 2,
+          "client_server_rounds_during_evaluation": 0,
+          "classical_fhe": "none",
+          "classical_message_bits": null,
+          "hardware_mapped_cost": null
+        },
+        "samples": 5,
+        "outcomes_checked": 6,
+        "simulated_qubits": 2
+      },
+      {
+        "workload": "bell_2q",
+        "protocol": "liang/deferred-reference",
+        "status": "passed",
+        "reason": null,
+        "costs": {
+          "bell_pairs": 0,
+          "server_qubits": 2,
+          "server_gates": 2,
+          "client_qubits_held_during_evaluation": 0,
+          "qubits_sent_to_server": 2,
+          "qubits_returned_to_client": 2,
+          "bell_setup_qubits_sent": 0,
+          "bell_setup_gates": 0,
+          "client_measurement_gates_max": 0,
+          "client_measured_qubits": 0,
+          "client_ordered_measurement_steps": 0,
+          "client_pauli_gates_max": 8,
+          "client_key_update_gates_replayed": 2,
+          "client_server_rounds_during_evaluation": 0,
+          "classical_fhe": "none",
+          "classical_message_bits": null,
+          "hardware_mapped_cost": null
+        },
+        "samples": 5,
+        "outcomes_checked": 6,
+        "simulated_qubits": 2
+      },
+      {
+        "workload": "ghz_5q",
+        "protocol": "qotp/clifford",
+        "status": "passed",
+        "reason": null,
+        "costs": {
+          "bell_pairs": 0,
+          "server_qubits": 5,
+          "server_gates": 5,
+          "client_qubits_held_during_evaluation": 0,
+          "qubits_sent_to_server": 5,
+          "qubits_returned_to_client": 5,
+          "bell_setup_qubits_sent": 0,
+          "bell_setup_gates": 0,
+          "client_measurement_gates_max": 0,
+          "client_measured_qubits": 0,
+          "client_ordered_measurement_steps": 0,
+          "client_pauli_gates_max": 20,
+          "client_key_update_gates_replayed": 5,
+          "client_server_rounds_during_evaluation": 0,
+          "classical_fhe": "none",
+          "classical_message_bits": null,
+          "hardware_mapped_cost": null
+        },
+        "samples": 5,
+        "outcomes_checked": 6,
+        "simulated_qubits": 5
+      },
+      {
+        "workload": "ghz_5q",
+        "protocol": "liang/deferred-reference",
+        "status": "passed",
+        "reason": null,
+        "costs": {
+          "bell_pairs": 0,
+          "server_qubits": 5,
+          "server_gates": 5,
+          "client_qubits_held_during_evaluation": 0,
+          "qubits_sent_to_server": 5,
+          "qubits_returned_to_client": 5,
+          "bell_setup_qubits_sent": 0,
+          "bell_setup_gates": 0,
+          "client_measurement_gates_max": 0,
+          "client_measured_qubits": 0,
+          "client_ordered_measurement_steps": 0,
+          "client_pauli_gates_max": 20,
+          "client_key_update_gates_replayed": 5,
+          "client_server_rounds_during_evaluation": 0,
+          "classical_fhe": "none",
+          "classical_message_bits": null,
+          "hardware_mapped_cost": null
+        },
+        "samples": 5,
+        "outcomes_checked": 6,
+        "simulated_qubits": 5
+      },
+      {
+        "workload": "clifford_3q",
+        "protocol": "qotp/clifford",
+        "status": "passed",
+        "reason": null,
+        "costs": {
+          "bell_pairs": 0,
+          "server_qubits": 3,
+          "server_gates": 30,
+          "client_qubits_held_during_evaluation": 0,
+          "qubits_sent_to_server": 3,
+          "qubits_returned_to_client": 3,
+          "bell_setup_qubits_sent": 0,
+          "bell_setup_gates": 0,
+          "client_measurement_gates_max": 0,
+          "client_measured_qubits": 0,
+          "client_ordered_measurement_steps": 0,
+          "client_pauli_gates_max": 12,
+          "client_key_update_gates_replayed": 30,
+          "client_server_rounds_during_evaluation": 0,
+          "classical_fhe": "none",
+          "classical_message_bits": null,
+          "hardware_mapped_cost": null
+        },
+        "samples": 5,
+        "outcomes_checked": 6,
+        "simulated_qubits": 3
+      },
+      {
+        "workload": "clifford_3q",
+        "protocol": "liang/deferred-reference",
+        "status": "passed",
+        "reason": null,
+        "costs": {
+          "bell_pairs": 0,
+          "server_qubits": 3,
+          "server_gates": 30,
+          "client_qubits_held_during_evaluation": 0,
+          "qubits_sent_to_server": 3,
+          "qubits_returned_to_client": 3,
+          "bell_setup_qubits_sent": 0,
+          "bell_setup_gates": 0,
+          "client_measurement_gates_max": 0,
+          "client_measured_qubits": 0,
+          "client_ordered_measurement_steps": 0,
+          "client_pauli_gates_max": 12,
+          "client_key_update_gates_replayed": 30,
+          "client_server_rounds_during_evaluation": 0,
+          "classical_fhe": "none",
+          "classical_message_bits": null,
+          "hardware_mapped_cost": null
+        },
+        "samples": 5,
+        "outcomes_checked": 6,
+        "simulated_qubits": 3
+      },
+      {
+        "workload": "clifford_8q",
+        "protocol": "qotp/clifford",
+        "status": "passed",
+        "reason": null,
+        "costs": {
+          "bell_pairs": 0,
+          "server_qubits": 8,
+          "server_gates": 80,
+          "client_qubits_held_during_evaluation": 0,
+          "qubits_sent_to_server": 8,
+          "qubits_returned_to_client": 8,
+          "bell_setup_qubits_sent": 0,
+          "bell_setup_gates": 0,
+          "client_measurement_gates_max": 0,
+          "client_measured_qubits": 0,
+          "client_ordered_measurement_steps": 0,
+          "client_pauli_gates_max": 32,
+          "client_key_update_gates_replayed": 80,
+          "client_server_rounds_during_evaluation": 0,
+          "classical_fhe": "none",
+          "classical_message_bits": null,
+          "hardware_mapped_cost": null
+        },
+        "samples": 5,
+        "outcomes_checked": 6,
+        "simulated_qubits": 8
+      },
+      {
+        "workload": "clifford_8q",
+        "protocol": "liang/deferred-reference",
+        "status": "passed",
+        "reason": null,
+        "costs": {
+          "bell_pairs": 0,
+          "server_qubits": 8,
+          "server_gates": 80,
+          "client_qubits_held_during_evaluation": 0,
+          "qubits_sent_to_server": 8,
+          "qubits_returned_to_client": 8,
+          "bell_setup_qubits_sent": 0,
+          "bell_setup_gates": 0,
+          "client_measurement_gates_max": 0,
+          "client_measured_qubits": 0,
+          "client_ordered_measurement_steps": 0,
+          "client_pauli_gates_max": 32,
+          "client_key_update_gates_replayed": 80,
+          "client_server_rounds_during_evaluation": 0,
+          "classical_fhe": "none",
+          "classical_message_bits": null,
+          "hardware_mapped_cost": null
+        },
+        "samples": 5,
+        "outcomes_checked": 6,
+        "simulated_qubits": 8
+      },
+      {
+        "workload": "clifford_t_2q_1t",
+        "protocol": "qotp/clifford",
+        "status": "unsupported",
+        "reason": "Unsupported operation 'tdg'. Supported gates: id, x, y, z, h, s, sdg, cx, cz, swap, barrier. Non-Clifford gates require a separate QHE protocol.",
+        "costs": null
+      },
+      {
+        "workload": "clifford_t_2q_1t",
+        "protocol": "liang/deferred-reference",
+        "status": "passed",
+        "reason": null,
+        "costs": {
+          "bell_pairs": 1,
+          "server_qubits": 3,
+          "server_gates": 12,
+          "client_qubits_held_during_evaluation": 1,
+          "qubits_sent_to_server": 2,
+          "qubits_returned_to_client": 3,
+          "bell_setup_qubits_sent": 1,
+          "bell_setup_gates": 2,
+          "client_measurement_gates_max": 3,
+          "client_measured_qubits": 2,
+          "client_ordered_measurement_steps": 1,
+          "client_pauli_gates_max": 8,
+          "client_key_update_gates_replayed": 10,
+          "client_server_rounds_during_evaluation": 0,
+          "classical_fhe": "none",
+          "classical_message_bits": null,
+          "hardware_mapped_cost": null
+        },
+        "samples": 5,
+        "outcomes_checked": 24,
+        "simulated_qubits": 4
+      },
+      {
+        "workload": "clifford_t_2q_2t",
+        "protocol": "qotp/clifford",
+        "status": "unsupported",
+        "reason": "Unsupported operation 't'. Supported gates: id, x, y, z, h, s, sdg, cx, cz, swap, barrier. Non-Clifford gates require a separate QHE protocol.",
+        "costs": null
+      },
+      {
+        "workload": "clifford_t_2q_2t",
+        "protocol": "liang/deferred-reference",
+        "status": "passed",
+        "reason": null,
+        "costs": {
+          "bell_pairs": 2,
+          "server_qubits": 4,
+          "server_gates": 19,
+          "client_qubits_held_during_evaluation": 2,
+          "qubits_sent_to_server": 2,
+          "qubits_returned_to_client": 4,
+          "bell_setup_qubits_sent": 2,
+          "bell_setup_gates": 4,
+          "client_measurement_gates_max": 6,
+          "client_measured_qubits": 4,
+          "client_ordered_measurement_steps": 2,
+          "client_pauli_gates_max": 8,
+          "client_key_update_gates_replayed": 15,
+          "client_server_rounds_during_evaluation": 0,
+          "classical_fhe": "none",
+          "classical_message_bits": null,
+          "hardware_mapped_cost": null
+        },
+        "samples": 5,
+        "outcomes_checked": 96,
+        "simulated_qubits": 6
+      },
+      {
+        "workload": "clifford_t_2q_3t",
+        "protocol": "qotp/clifford",
+        "status": "unsupported",
+        "reason": "Unsupported operation 't'. Supported gates: id, x, y, z, h, s, sdg, cx, cz, swap, barrier. Non-Clifford gates require a separate QHE protocol.",
+        "costs": null
+      },
+      {
+        "workload": "clifford_t_2q_3t",
+        "protocol": "liang/deferred-reference",
+        "status": "passed",
+        "reason": null,
+        "costs": {
+          "bell_pairs": 3,
+          "server_qubits": 5,
+          "server_gates": 26,
+          "client_qubits_held_during_evaluation": 3,
+          "qubits_sent_to_server": 2,
+          "qubits_returned_to_client": 5,
+          "bell_setup_qubits_sent": 3,
+          "bell_setup_gates": 6,
+          "client_measurement_gates_max": 9,
+          "client_measured_qubits": 6,
+          "client_ordered_measurement_steps": 3,
+          "client_pauli_gates_max": 8,
+          "client_key_update_gates_replayed": 20,
+          "client_server_rounds_during_evaluation": 0,
+          "classical_fhe": "none",
+          "classical_message_bits": null,
+          "hardware_mapped_cost": null
+        },
+        "samples": 5,
+        "outcomes_checked": 384,
+        "simulated_qubits": 8
+      },
+      {
+        "workload": "clifford_t_2q_4t",
+        "protocol": "qotp/clifford",
+        "status": "unsupported",
+        "reason": "Unsupported operation 'tdg'. Supported gates: id, x, y, z, h, s, sdg, cx, cz, swap, barrier. Non-Clifford gates require a separate QHE protocol.",
+        "costs": null
+      },
+      {
+        "workload": "clifford_t_2q_4t",
+        "protocol": "liang/deferred-reference",
+        "status": "passed",
+        "reason": null,
+        "costs": {
+          "bell_pairs": 4,
+          "server_qubits": 6,
+          "server_gates": 33,
+          "client_qubits_held_during_evaluation": 4,
+          "qubits_sent_to_server": 2,
+          "qubits_returned_to_client": 6,
+          "bell_setup_qubits_sent": 4,
+          "bell_setup_gates": 8,
+          "client_measurement_gates_max": 12,
+          "client_measured_qubits": 8,
+          "client_ordered_measurement_steps": 4,
+          "client_pauli_gates_max": 8,
+          "client_key_update_gates_replayed": 25,
+          "client_server_rounds_during_evaluation": 0,
+          "classical_fhe": "none",
+          "classical_message_bits": null,
+          "hardware_mapped_cost": null
+        },
+        "samples": 5,
+        "outcomes_checked": 1536,
+        "simulated_qubits": 10
+      },
+      {
+        "workload": "clifford_t_2q_5t",
+        "protocol": "qotp/clifford",
+        "status": "unsupported",
+        "reason": "Unsupported operation 't'. Supported gates: id, x, y, z, h, s, sdg, cx, cz, swap, barrier. Non-Clifford gates require a separate QHE protocol.",
+        "costs": null
+      },
+      {
+        "workload": "clifford_t_2q_5t",
+        "protocol": "liang/deferred-reference",
+        "status": "passed",
+        "reason": null,
+        "costs": {
+          "bell_pairs": 5,
+          "server_qubits": 7,
+          "server_gates": 40,
+          "client_qubits_held_during_evaluation": 5,
+          "qubits_sent_to_server": 2,
+          "qubits_returned_to_client": 7,
+          "bell_setup_qubits_sent": 5,
+          "bell_setup_gates": 10,
+          "client_measurement_gates_max": 15,
+          "client_measured_qubits": 10,
+          "client_ordered_measurement_steps": 5,
+          "client_pauli_gates_max": 8,
+          "client_key_update_gates_replayed": 30,
+          "client_server_rounds_during_evaluation": 0,
+          "classical_fhe": "none",
+          "classical_message_bits": null,
+          "hardware_mapped_cost": null
+        },
+        "samples": 5,
+        "outcomes_checked": 6144,
+        "simulated_qubits": 12
+      },
+      {
+        "workload": "clifford_t_4q_3t",
+        "protocol": "qotp/clifford",
+        "status": "unsupported",
+        "reason": "Unsupported operation 't'. Supported gates: id, x, y, z, h, s, sdg, cx, cz, swap, barrier. Non-Clifford gates require a separate QHE protocol.",
+        "costs": null
+      },
+      {
+        "workload": "clifford_t_4q_3t",
+        "protocol": "liang/deferred-reference",
+        "status": "passed",
+        "reason": null,
+        "costs": {
+          "bell_pairs": 3,
+          "server_qubits": 7,
+          "server_gates": 38,
+          "client_qubits_held_during_evaluation": 3,
+          "qubits_sent_to_server": 4,
+          "qubits_returned_to_client": 7,
+          "bell_setup_qubits_sent": 3,
+          "bell_setup_gates": 6,
+          "client_measurement_gates_max": 9,
+          "client_measured_qubits": 6,
+          "client_ordered_measurement_steps": 3,
+          "client_pauli_gates_max": 16,
+          "client_key_update_gates_replayed": 32,
+          "client_server_rounds_during_evaluation": 0,
+          "classical_fhe": "none",
+          "classical_message_bits": null,
+          "hardware_mapped_cost": null
+        },
+        "samples": 5,
+        "outcomes_checked": 384,
+        "simulated_qubits": 10
+      },
+      {
+        "workload": "t_ladder_1q_5t",
+        "protocol": "qotp/clifford",
+        "status": "unsupported",
+        "reason": "Unsupported operation 't'. Supported gates: id, x, y, z, h, s, sdg, cx, cz, swap, barrier. Non-Clifford gates require a separate QHE protocol.",
+        "costs": null
+      },
+      {
+        "workload": "t_ladder_1q_5t",
+        "protocol": "liang/deferred-reference",
+        "status": "passed",
+        "reason": null,
+        "costs": {
+          "bell_pairs": 5,
+          "server_qubits": 6,
+          "server_gates": 15,
+          "client_qubits_held_during_evaluation": 5,
+          "qubits_sent_to_server": 1,
+          "qubits_returned_to_client": 6,
+          "bell_setup_qubits_sent": 5,
+          "bell_setup_gates": 10,
+          "client_measurement_gates_max": 15,
+          "client_measured_qubits": 10,
+          "client_ordered_measurement_steps": 5,
+          "client_pauli_gates_max": 4,
+          "client_key_update_gates_replayed": 5,
+          "client_server_rounds_during_evaluation": 0,
+          "classical_fhe": "none",
+          "classical_message_bits": null,
+          "hardware_mapped_cost": null
+        },
+        "samples": 5,
+        "outcomes_checked": 6144,
+        "simulated_qubits": 11
+      },
+      {
+        "workload": "t_ladder_1q_6t",
+        "protocol": "qotp/clifford",
+        "status": "unsupported",
+        "reason": "Unsupported operation 't'. Supported gates: id, x, y, z, h, s, sdg, cx, cz, swap, barrier. Non-Clifford gates require a separate QHE protocol.",
+        "costs": null
+      },
+      {
+        "workload": "t_ladder_1q_6t",
+        "protocol": "liang/deferred-reference",
+        "status": "simulator_limit",
+        "reason": "exhaustive decryption is limited to 1024 branches",
+        "costs": {
+          "bell_pairs": 6,
+          "server_qubits": 7,
+          "server_gates": 18,
+          "client_qubits_held_during_evaluation": 6,
+          "qubits_sent_to_server": 1,
+          "qubits_returned_to_client": 7,
+          "bell_setup_qubits_sent": 6,
+          "bell_setup_gates": 12,
+          "client_measurement_gates_max": 18,
+          "client_measured_qubits": 12,
+          "client_ordered_measurement_steps": 6,
+          "client_pauli_gates_max": 4,
+          "client_key_update_gates_replayed": 6,
+          "client_server_rounds_during_evaluation": 0,
+          "classical_fhe": "none",
+          "classical_message_bits": null,
+          "hardware_mapped_cost": null
+        }
+      }
+    ],
+    "provenance": {
+      "circuit": "Counted from the input circuit as written; depth is not optimised.",
+      "bell_pairs": "One per T/T-dagger; checked against the gadgets created in the run.",
+      "server_gates": "Counted from the input circuit plus one SWAP per gadget; checked against the server circuit in the run.",
+      "client_qubits_held_during_evaluation": "Protocol formula: one Bell half per T/T-dagger.",
+      "server_qubits": "Protocol formula: data qubits plus one Bell half per T/T-dagger.",
+      "qubits_sent_to_server": "Protocol formula: encrypted data only; Bell setup is separate.",
+      "qubits_returned_to_client": "Protocol formula: data plus stored server halves.",
+      "bell_setup_qubits_sent": "ASSUMPTION: one party prepares each pair and sends one half. A third-party source would send two.",
+      "bell_setup_gates": "Protocol formula: one H and one CX per pair.",
+      "client_measurement_gates_max": "Upper bound: CX, H and at most one S per T/T-dagger.",
+      "client_measured_qubits": "Protocol formula: two single-qubit measurements per T/T-dagger.",
+      "client_ordered_measurement_steps": "Protocol formula: later bases can depend on earlier outcomes. Local to the client.",
+      "client_pauli_gates_max": "Upper bound: 2n to encrypt plus 2n to decrypt.",
+      "client_key_update_gates_replayed": "Counted: public Clifford gates the client walks through.",
+      "client_server_rounds_during_evaluation": "Protocol property, given Bell pairs in advance.",
+      "classical_fhe": "Neither implementation uses classical homomorphic encryption.",
+      "classical_message_bits": "UNKNOWN: no wire format exists for the public circuit.",
+      "hardware_mapped_cost": "UNKNOWN: nothing was compiled for or run on hardware."
+    }
+  },
+  "outputs": {
+    "notes": {
+      "encrypted": "State of the evaluator's data qubits before any client step. With T gates they are entangled with other qubits, so they have no amplitudes of their own.",
+      "decrypted": "State after client decryption; the worst measurement outcome.",
+      "without_qhe": "Qiskit running the same circuit on the plaintext, no OpenQHE.",
+      "fidelity": "Overlap with the without_qhe state; 1 means identical.",
+      "states": "Basis order; [real, imaginary]. Null above the listed width."
+    },
+    "cases": [
+      {
+        "workload": "bell_2q",
+        "protocol": "qotp/clifford",
+        "input": "00",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": 0.15624999999999994,
+        "encrypted_fidelity_ideal_average": 0.25,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999996,
+        "decrypted_outcomes": 1,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.0,
+              0.4999999999999999,
+              0.4999999999999999,
+              0.0
+            ],
+            "amplitudes": [
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.7071067811865475,
+                0.0
+              ],
+              [
+                -0.7071067811865475,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ]
+            ]
+          },
+          "decrypted": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "bell_2q",
+        "protocol": "liang/deferred-reference",
+        "input": "00",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": 0.15624999999999994,
+        "encrypted_fidelity_ideal_average": 0.25,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999996,
+        "decrypted_outcomes": 1,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.0,
+              0.4999999999999999,
+              0.4999999999999999,
+              0.0
+            ],
+            "amplitudes": [
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.7071067811865475,
+                0.0
+              ],
+              [
+                -0.7071067811865475,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ]
+            ]
+          },
+          "decrypted": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "ghz_5q",
+        "protocol": "qotp/clifford",
+        "input": "00000",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": 0.03124999999999999,
+        "encrypted_fidelity_ideal_average": 0.03125,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999996,
+        "decrypted_outcomes": 1,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.4999999999999999,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.4999999999999999,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "amplitudes": [
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.7071067811865475,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                -0.7071067811865475,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ]
+            ]
+          },
+          "decrypted": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "ghz_5q",
+        "protocol": "liang/deferred-reference",
+        "input": "00000",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": 0.03124999999999999,
+        "encrypted_fidelity_ideal_average": 0.03125,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999996,
+        "decrypted_outcomes": 1,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.4999999999999999,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.4999999999999999,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "amplitudes": [
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.7071067811865475,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                -0.7071067811865475,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ],
+              [
+                0.0,
+                -0.0
+              ]
+            ]
+          },
+          "decrypted": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.7071067811865475,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7071067811865475,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_3q",
+        "protocol": "qotp/clifford",
+        "input": "000",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": 0.21874999999999972,
+        "encrypted_fidelity_ideal_average": 0.125,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999987,
+        "decrypted_outcomes": 1,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              1.2511701169163113e-34,
+              0.24999999999999983,
+              1.2511701169163113e-34,
+              0.24999999999999983,
+              1.2511701169163113e-34,
+              0.24999999999999983,
+              1.2511701169163113e-34,
+              0.24999999999999983
+            ],
+            "amplitudes": [
+              [
+                4.967391647072134e-33,
+                -1.1185571585378691e-17
+              ],
+              [
+                0.5000000000000001,
+                0.0
+              ],
+              [
+                1.1185571585378694e-17,
+                4.744285295412602e-33
+              ],
+              [
+                2.6090241078691175e-16,
+                -0.5
+              ],
+              [
+                -5.514657273167497e-33,
+                1.1185571585378694e-17
+              ],
+              [
+                0.5,
+                2.6090241078691175e-16
+              ],
+              [
+                -1.1185571585378694e-17,
+                -5.514657273167497e-33
+              ],
+              [
+                2.6090241078691175e-16,
+                -0.5
+              ]
+            ]
+          },
+          "decrypted": [
+            [
+              -0.49999999999999983,
+              0.0
+            ],
+            [
+              0.0,
+              1.118557158537869e-17
+            ],
+            [
+              -0.0,
+              -0.49999999999999983
+            ],
+            [
+              1.118557158537869e-17,
+              0.0
+            ],
+            [
+              -0.49999999999999983,
+              0.0
+            ],
+            [
+              -0.0,
+              -1.118557158537869e-17
+            ],
+            [
+              -0.0,
+              -0.49999999999999983
+            ],
+            [
+              -1.118557158537869e-17,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              -0.49999999999999983,
+              0.0
+            ],
+            [
+              0.0,
+              -1.118557158537869e-17
+            ],
+            [
+              0.0,
+              -0.49999999999999983
+            ],
+            [
+              -1.118557158537869e-17,
+              0.0
+            ],
+            [
+              -0.49999999999999983,
+              0.0
+            ],
+            [
+              0.0,
+              1.118557158537869e-17
+            ],
+            [
+              0.0,
+              -0.49999999999999983
+            ],
+            [
+              1.118557158537869e-17,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_3q",
+        "protocol": "liang/deferred-reference",
+        "input": "000",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": 0.21874999999999972,
+        "encrypted_fidelity_ideal_average": 0.125,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999987,
+        "decrypted_outcomes": 1,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              1.2511701169163113e-34,
+              0.24999999999999983,
+              1.2511701169163113e-34,
+              0.24999999999999983,
+              1.2511701169163113e-34,
+              0.24999999999999983,
+              1.2511701169163113e-34,
+              0.24999999999999983
+            ],
+            "amplitudes": [
+              [
+                4.967391647072134e-33,
+                -1.1185571585378691e-17
+              ],
+              [
+                0.5000000000000001,
+                0.0
+              ],
+              [
+                1.1185571585378694e-17,
+                4.744285295412602e-33
+              ],
+              [
+                2.6090241078691175e-16,
+                -0.5
+              ],
+              [
+                -5.514657273167497e-33,
+                1.1185571585378694e-17
+              ],
+              [
+                0.5,
+                2.6090241078691175e-16
+              ],
+              [
+                -1.1185571585378694e-17,
+                -5.514657273167497e-33
+              ],
+              [
+                2.6090241078691175e-16,
+                -0.5
+              ]
+            ]
+          },
+          "decrypted": [
+            [
+              -0.49999999999999983,
+              0.0
+            ],
+            [
+              0.0,
+              1.118557158537869e-17
+            ],
+            [
+              -0.0,
+              -0.49999999999999983
+            ],
+            [
+              1.118557158537869e-17,
+              0.0
+            ],
+            [
+              -0.49999999999999983,
+              0.0
+            ],
+            [
+              -0.0,
+              -1.118557158537869e-17
+            ],
+            [
+              -0.0,
+              -0.49999999999999983
+            ],
+            [
+              -1.118557158537869e-17,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              -0.49999999999999983,
+              0.0
+            ],
+            [
+              0.0,
+              -1.118557158537869e-17
+            ],
+            [
+              0.0,
+              -0.49999999999999983
+            ],
+            [
+              -1.118557158537869e-17,
+              0.0
+            ],
+            [
+              -0.49999999999999983,
+              0.0
+            ],
+            [
+              0.0,
+              1.118557158537869e-17
+            ],
+            [
+              0.0,
+              -0.49999999999999983
+            ],
+            [
+              1.118557158537869e-17,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_8q",
+        "protocol": "qotp/clifford",
+        "input": "00000000",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": -1.4432929434497856e-49,
+        "encrypted_fidelity_ideal_average": 0.00390625,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999978,
+        "decrypted_outcomes": 1,
+        "states": null,
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_8q",
+        "protocol": "liang/deferred-reference",
+        "input": "00000000",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": -1.4432929434497856e-49,
+        "encrypted_fidelity_ideal_average": 0.00390625,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999978,
+        "decrypted_outcomes": 1,
+        "states": null,
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_t_2q_1t",
+        "protocol": "liang/deferred-reference",
+        "input": "00",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": 0.21874999999999992,
+        "encrypted_fidelity_ideal_average": 0.25,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 1.0,
+        "decrypted_outcomes": 4,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.0,
+              0.0,
+              0.4999999999999999,
+              0.4999999999999999
+            ],
+            "amplitudes": null
+          },
+          "decrypted": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_t_2q_2t",
+        "protocol": "liang/deferred-reference",
+        "input": "00",
+        "encrypted_fidelity": 0.24999999999999978,
+        "encrypted_fidelity_key_average": 0.24999999999999978,
+        "encrypted_fidelity_ideal_average": 0.25,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999996,
+        "decrypted_outcomes": 16,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.2499999999999999,
+              0.2499999999999999,
+              0.2499999999999999,
+              0.2499999999999999
+            ],
+            "amplitudes": null
+          },
+          "decrypted": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -1.0,
+              2.2371143170757388e-17
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.9999999999999998,
+              2.2371143170757382e-17
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_t_2q_3t",
+        "protocol": "liang/deferred-reference",
+        "input": "00",
+        "encrypted_fidelity": 0.24999999999999964,
+        "encrypted_fidelity_key_average": 0.2499999999999996,
+        "encrypted_fidelity_ideal_average": 0.25,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999996,
+        "decrypted_outcomes": 64,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.24999999999999978,
+              0.24999999999999978,
+              0.24999999999999978,
+              0.24999999999999978
+            ],
+            "amplitudes": null
+          },
+          "decrypted": [
+            [
+              0.7071067811865476,
+              2.299347170293093e-17
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.7071067811865476,
+              -2.299347170293093e-17
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.7071067811865474,
+              2.299347170293092e-17
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.7071067811865474,
+              -2.299347170293092e-17
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_t_2q_4t",
+        "protocol": "liang/deferred-reference",
+        "input": "00",
+        "encrypted_fidelity": 0.24999999999999953,
+        "encrypted_fidelity_key_average": 0.2499999999999995,
+        "encrypted_fidelity_ideal_average": 0.25,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999993,
+        "decrypted_outcomes": 256,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.2499999999999997,
+              0.2499999999999997,
+              0.2499999999999997,
+              0.2499999999999997
+            ],
+            "amplitudes": null
+          },
+          "decrypted": [
+            [
+              0.0,
+              -0.0
+            ],
+            [
+              -0.5,
+              -0.5
+            ],
+            [
+              0.0,
+              -0.0
+            ],
+            [
+              -0.5,
+              0.5
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.49999999999999983,
+              -0.49999999999999983
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.49999999999999983,
+              0.49999999999999983
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_t_2q_5t",
+        "protocol": "liang/deferred-reference",
+        "input": "00",
+        "encrypted_fidelity": 0.2499999999999994,
+        "encrypted_fidelity_key_average": 0.2499999999999994,
+        "encrypted_fidelity_ideal_average": 0.25,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999989,
+        "decrypted_outcomes": 1024,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.2499999999999996,
+              0.2499999999999996,
+              0.2499999999999996,
+              0.2499999999999996
+            ],
+            "amplitudes": null
+          },
+          "decrypted": [
+            [
+              -0.49999999999999994,
+              -1.9725280260695067e-18
+            ],
+            [
+              -0.49999999999999994,
+              1.9725280260695067e-18
+            ],
+            [
+              0.3535533905932738,
+              -0.3535533905932738
+            ],
+            [
+              -0.3535533905932738,
+              0.3535533905932738
+            ]
+          ],
+          "without_qhe": [
+            [
+              -0.49999999999999983,
+              -3.1116426608676864e-19
+            ],
+            [
+              -0.49999999999999983,
+              3.1116426608676864e-19
+            ],
+            [
+              0.35355339059327356,
+              -0.35355339059327356
+            ],
+            [
+              -0.35355339059327356,
+              0.35355339059327356
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "clifford_t_4q_3t",
+        "protocol": "liang/deferred-reference",
+        "input": "0000",
+        "encrypted_fidelity": 0.0,
+        "encrypted_fidelity_key_average": 0.07031249999999983,
+        "encrypted_fidelity_ideal_average": 0.0625,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999991,
+        "decrypted_outcomes": 64,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.0,
+              0.2499999999999996,
+              0.0,
+              0.2499999999999996,
+              0.2499999999999996,
+              0.0,
+              0.2499999999999996,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "amplitudes": null
+          },
+          "decrypted": [
+            [
+              0.25000000000000006,
+              -0.6035533905932736
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.25,
+              -0.10355339059327362
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.24999999999999997,
+              -0.10355339059327374
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.24999999999999997,
+              0.6035533905932736
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.24999999999999992,
+              -0.6035533905932735
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.2499999999999999,
+              -0.10355339059327377
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.24999999999999994,
+              -0.1035533905932737
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.24999999999999983,
+              0.6035533905932735
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      },
+      {
+        "workload": "t_ladder_1q_5t",
+        "protocol": "liang/deferred-reference",
+        "input": "0",
+        "encrypted_fidelity": 0.499999999999999,
+        "encrypted_fidelity_key_average": 0.499999999999999,
+        "encrypted_fidelity_ideal_average": 0.5,
+        "keys_averaged": 32,
+        "decrypted_fidelity": 0.9999999999999987,
+        "decrypted_outcomes": 1024,
+        "states": {
+          "encrypted": {
+            "probabilities": [
+              0.4999999999999998,
+              0.4999999999999998
+            ],
+            "amplitudes": null
+          },
+          "decrypted": [
+            [
+              0.8535533905932738,
+              0.5000000000000002
+            ],
+            [
+              3.787981774848933e-17,
+              0.1464466094067264
+            ]
+          ],
+          "without_qhe": [
+            [
+              0.8535533905932731,
+              0.49999999999999967
+            ],
+            [
+              5.551115123125783e-17,
+              0.14644660940672616
+            ]
+          ]
+        },
+        "matches_circuit_without_qhe": true
+      }
+    ]
+  },
+  "measured": {
+    "repeats": 5,
+    "environment": {
+      "python": "3.13.18",
+      "qiskit": "2.6.3",
+      "numpy": "2.5.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "cpu_count": 4,
+      "byteorder": "little"
+    },
+    "source_sha256": {
+      "benchmarks/__init__.py": "cd9946fbedef5d56a9e4d7c6a689bb98b338d097a3fa6f5d090f256c0ed4da24",
+      "benchmarks/__main__.py": "1481737a643e3a59bef2060a0fbc5518481383ceefe0da7f9edb9351cb88c93e",
+      "benchmarks/compare.py": "409c5657f97005fe7f8a2037ac712014a288b79c79f0935eb1687ffd994cfc2e",
+      "benchmarks/outputs.py": "7bc4f91720f3e20a3802f92e4157efb9352924e6020da9b8daf3b0121cc6f362",
+      "benchmarks/protocols.py": "8de371fcba5d99f3968ffcd9bbdc85f305c0609512986860583599a682c0a1b1",
+      "benchmarks/report.py": "e8fa26b2ac3a110445f4a150fdfae22c1dbac51c7650ca55aacf3265bde0eac7",
+      "benchmarks/resources.py": "7ae272d97c25285ea8e4f5a11e41b58faf7a873a814b4a864543dd39dd4b0647",
+      "benchmarks/runner.py": "3f319dd367fed04b73c0d2cec4b8fbb924e51139c9677fbc0100f640a78c8ea4",
+      "benchmarks/workloads.py": "bbcf410d6860c7214704c13b74748dadd17421bd998449e4ff7ea1948b9432ea",
+      "research/liang_reference.py": "f81857b1001f55c4a1af35c6ed7d7f89a2256df3a0f9a4369755067f5c135255",
+      "src/openqhe/__init__.py": "108581f19eec51a48d8b63eecfe8b6faa11bbf93d887f0f069799be53878c65b",
+      "src/openqhe/circuits.py": "ae08b44afb844989f1fc3059f7af7293c8203143b24dc4658258c2a77367c011",
+      "src/openqhe/context.py": "1553b90da0403f3b9fe791b0526451744eaa4709d7b1554b9fb0aeb50b0f79c4",
+      "src/openqhe/core.py": "1cfd37702c30ad640ecea3a0a997bc050d819b58ba81526926c4916a88564813",
+      "src/openqhe/errors.py": "7f2fdeec3e391e425c610d79af09af9ea4984777b920dde264b99ebe2b0022c9",
+      "src/openqhe/keys.py": "44cde4e0801614c1142d5c0e1e0b1501e1886687e9e91880b404e015885f1951",
+      "src/openqhe/protocols.py": "72821e98cc6638f1fd07b656be601ae00e68493f0ea9a093a9e9826c04efe32b"
+    },
+    "notes": {
+      "runtime_ms": "Wall time of the simulator, not of a quantum protocol.",
+      "python_peak_memory_bytes": "Peak seen by tracemalloc (Python and NumPy) in one separate run. Memory Qiskit allocates in native code is not included.",
+      "correctness": "Worst value over all samples and measurement outcomes. Outcomes are enumerated, not sampled, so there is no shot noise; the inputs are a finite seeded sample and not a proof."
+    },
+    "cases": [
+      {
+        "workload": "bell_2q",
+        "protocol": "qotp/clifford",
+        "correctness": {
+          "min_fidelity": 0.9999999999999991,
+          "max_density_entry_error": 5.721958498152797e-17,
+          "max_probability_sum_error": 0.0
+        },
+        "runtime_ms": {
+          "encrypt": {
+            "median": 0.570171,
+            "min": 0.488878,
+            "max": 0.638841
+          },
+          "evaluate": {
+            "median": 0.211667,
+            "min": 0.182373,
+            "max": 0.299759
+          },
+          "client": {
+            "median": 0.242304,
+            "min": 0.20361,
+            "max": 0.299227
+          }
+        },
+        "timed_runs": 25,
+        "python_peak_memory_bytes": 35688
+      },
+      {
+        "workload": "bell_2q",
+        "protocol": "liang/deferred-reference",
+        "correctness": {
+          "min_fidelity": 0.9999999999999991,
+          "max_density_entry_error": 5.721958498152797e-17,
+          "max_probability_sum_error": 0.0
+        },
+        "runtime_ms": {
+          "encrypt": {
+            "median": 0.555908,
+            "min": 0.453432,
+            "max": 0.630942
+          },
+          "evaluate": {
+            "median": 0.399261,
+            "min": 0.312978,
+            "max": 0.448573
+          },
+          "client": {
+            "median": 0.2903,
+            "min": 0.261113,
+            "max": 0.347912
+          }
+        },
+        "timed_runs": 25,
+        "python_peak_memory_bytes": 50313
+      },
+      {
+        "workload": "ghz_5q",
+        "protocol": "qotp/clifford",
+        "correctness": {
+          "min_fidelity": 0.9999999999999993,
+          "max_density_entry_error": 4.164459080740114e-17,
+          "max_probability_sum_error": 0.0
+        },
+        "runtime_ms": {
+          "encrypt": {
+            "median": 0.704465,
+            "min": 0.589009,
+            "max": 0.791721
+          },
+          "evaluate": {
+            "median": 0.297032,
+            "min": 0.264115,
+            "max": 0.370169
+          },
+          "client": {
+            "median": 0.359889,
+            "min": 0.278986,
+            "max": 0.420337
+          }
+        },
+        "timed_runs": 25,
+        "python_peak_memory_bytes": 42967
+      },
+      {
+        "workload": "ghz_5q",
+        "protocol": "liang/deferred-reference",
+        "correctness": {
+          "min_fidelity": 0.9999999999999993,
+          "max_density_entry_error": 4.164459080740114e-17,
+          "max_probability_sum_error": 0.0
+        },
+        "runtime_ms": {
+          "encrypt": {
+            "median": 0.692299,
+            "min": 0.6097,
+            "max": 0.935241
+          },
+          "evaluate": {
+            "median": 0.542283,
+            "min": 0.473841,
+            "max": 0.87119
+          },
+          "client": {
+            "median": 0.422262,
+            "min": 0.344092,
+            "max": 0.711127
+          }
+        },
+        "timed_runs": 25,
+        "python_peak_memory_bytes": 59291
+      },
+      {
+        "workload": "clifford_3q",
+        "protocol": "qotp/clifford",
+        "correctness": {
+          "min_fidelity": 0.999999999999998,
+          "max_density_entry_error": 1.1105204918158376e-16,
+          "max_probability_sum_error": 0.0
+        },
+        "runtime_ms": {
+          "encrypt": {
+            "median": 0.612611,
+            "min": 0.517885,
+            "max": 0.716656
+          },
+          "evaluate": {
+            "median": 0.773382,
+            "min": 0.677569,
+            "max": 0.823608
+          },
+          "client": {
+            "median": 0.323107,
+            "min": 0.252133,
+            "max": 0.403222
+          }
+        },
+        "timed_runs": 25,
+        "python_peak_memory_bytes": 41319
+      },
+      {
+        "workload": "clifford_3q",
+        "protocol": "liang/deferred-reference",
+        "correctness": {
+          "min_fidelity": 0.999999999999998,
+          "max_density_entry_error": 1.1105204918158376e-16,
+          "max_probability_sum_error": 0.0
+        },
+        "runtime_ms": {
+          "encrypt": {
+            "median": 0.660413,
+            "min": 0.603278,
+            "max": 0.73752
+          },
+          "evaluate": {
+            "median": 1.423665,
+            "min": 1.32792,
+            "max": 1.526469
+          },
+          "client": {
+            "median": 0.370131,
+            "min": 0.321234,
+            "max": 0.516062
+          }
+        },
+        "timed_runs": 25,
+        "python_peak_memory_bytes": 56321
+      },
+      {
+        "workload": "clifford_8q",
+        "protocol": "qotp/clifford",
+        "correctness": {
+          "min_fidelity": 0.9999999999999971,
+          "max_density_entry_error": 1.179739509965479e-17,
+          "max_probability_sum_error": 0.0
+        },
+        "runtime_ms": {
+          "encrypt": {
+            "median": 0.770502,
+            "min": 0.630854,
+            "max": 1.108428
+          },
+          "evaluate": {
+            "median": 2.032935,
+            "min": 1.900471,
+            "max": 2.656561
+          },
+          "client": {
+            "median": 0.631287,
+            "min": 0.522818,
+            "max": 0.861775
+          }
+        },
+        "timed_runs": 25,
+        "python_peak_memory_bytes": 63239
+      },
+      {
+        "workload": "clifford_8q",
+        "protocol": "liang/deferred-reference",
+        "correctness": {
+          "min_fidelity": 0.9999999999999971,
+          "max_density_entry_error": 1.179739509965479e-17,
+          "max_probability_sum_error": 0.0
+        },
+        "runtime_ms": {
+          "encrypt": {
+            "median": 0.774787,
+            "min": 0.648248,
+            "max": 1.13088
+          },
+          "evaluate": {
+            "median": 3.518452,
+            "min": 3.341824,
+            "max": 7.718372
+          },
+          "client": {
+            "median": 0.729491,
+            "min": 0.581461,
+            "max": 1.047354
+          }
+        },
+        "timed_runs": 25,
+        "python_peak_memory_bytes": 87625
+      },
+      {
+        "workload": "clifford_t_2q_1t",
+        "protocol": "liang/deferred-reference",
+        "correctness": {
+          "min_fidelity": 0.9999999999999998,
+          "max_density_entry_error": 1.9431991588252765e-16,
+          "max_probability_sum_error": 6.661338147750939e-16
+        },
+        "runtime_ms": {
+          "encrypt": {
+            "median": 0.588531,
+            "min": 0.514719,
+            "max": 0.90098
+          },
+          "evaluate": {
+            "median": 0.985873,
+            "min": 0.926663,
+            "max": 1.465906
+          },
+          "client": {
+            "median": 1.457274,
+            "min": 1.321558,
+            "max": 1.599999
+          }
+        },
+        "timed_runs": 25,
+        "python_peak_memory_bytes": 99408
+      },
+      {
+        "workload": "clifford_t_2q_2t",
+        "protocol": "liang/deferred-reference",
+        "correctness": {
+          "min_fidelity": 0.9999999999999996,
+          "max_density_entry_error": 4.442466844553282e-16,
+          "max_probability_sum_error": 1.1102230246251565e-15
+        },
+        "runtime_ms": {
+          "encrypt": {
+            "median": 0.514867,
+            "min": 0.43294,
+            "max": 0.62072
+          },
+          "evaluate": {
+            "median": 1.242433,
+            "min": 1.127409,
+            "max": 1.486081
+          },
+          "client": {
+            "median": 4.924238,
+            "min": 4.614741,
+            "max": 6.287683
+          }
+        },
+        "timed_runs": 25,
+        "python_peak_memory_bytes": 262905
+      },
+      {
+        "workload": "clifford_t_2q_3t",
+        "protocol": "liang/deferred-reference",
+        "correctness": {
+          "min_fidelity": 0.9999999999999996,
+          "max_density_entry_error": 4.440960748378894e-16,
+          "max_probability_sum_error": 1.7763568394002505e-15
+        },
+        "runtime_ms": {
+          "encrypt": {
+            "median": 0.480247,
+            "min": 0.417646,
+            "max": 0.525823
+          },
+          "evaluate": {
+            "median": 1.559959,
+            "min": 1.420998,
+            "max": 1.63313
+          },
+          "client": {
+            "median": 19.258297,
+            "min": 18.370471,
+            "max": 19.982536
+          }
+        },
+        "timed_runs": 25,
+        "python_peak_memory_bytes": 544783
+      },
+      {
+        "workload": "clifford_t_2q_4t",
+        "protocol": "liang/deferred-reference",
+        "correctness": {
+          "min_fidelity": 0.9999999999999989,
+          "max_density_entry_error": 1.0000422041111513e-15,
+          "max_probability_sum_error": 1.9984014443252818e-15
+        },
+        "runtime_ms": {
+          "encrypt": {
+            "median": 0.534527,
+            "min": 0.327425,
+            "max": 0.659402
+          },
+          "evaluate": {
+            "median": 2.324681,
+            "min": 2.161133,
+            "max": 2.639024
+          },
+          "client": {
+            "median": 85.627826,
+            "min": 76.995236,
+            "max": 89.697205
+          }
+        },
+        "timed_runs": 25,
+        "python_peak_memory_bytes": 853883
+      },
+      {
+        "workload": "clifford_t_2q_5t",
+        "protocol": "liang/deferred-reference",
+        "correctness": {
+          "min_fidelity": 0.9999999999999987,
+          "max_density_entry_error": 1.3323758181139426e-15,
+          "max_probability_sum_error": 2.55351295663786e-15
+        },
+        "runtime_ms": {
+          "encrypt": {
+            "median": 0.595355,
+            "min": 0.315461,
+            "max": 0.775342
+          },
+          "evaluate": {
+            "median": 3.407269,
+            "min": 3.00726,
+            "max": 3.776485
+          },
+          "client": {
+            "median": 341.299158,
+            "min": 271.255966,
+            "max": 358.247931
+          }
+        },
+        "timed_runs": 25,
+        "python_peak_memory_bytes": 1752022
+      },
+      {
+        "workload": "clifford_t_4q_3t",
+        "protocol": "liang/deferred-reference",
+        "correctness": {
+          "min_fidelity": 0.9999999999999987,
+          "max_density_entry_error": 4.710277376051326e-16,
+          "max_probability_sum_error": 1.887379141862766e-15
+        },
+        "runtime_ms": {
+          "encrypt": {
+            "median": 0.659225,
+            "min": 0.559122,
+            "max": 1.01951
+          },
+          "evaluate": {
+            "median": 2.583879,
+            "min": 2.384956,
+            "max": 4.275502
+          },
+          "client": {
+            "median": 28.373334,
+            "min": 26.485528,
+            "max": 38.338293
+          }
+        },
+        "timed_runs": 25,
+        "python_peak_memory_bytes": 616960
+      },
+      {
+        "workload": "t_ladder_1q_5t",
+        "protocol": "liang/deferred-reference",
+        "correctness": {
+          "min_fidelity": 0.999999999999998,
+          "max_density_entry_error": 1.887449171503463e-15,
+          "max_probability_sum_error": 2.886579864025407e-15
+        },
+        "runtime_ms": {
+          "encrypt": {
+            "median": 0.566478,
+            "min": 0.373601,
+            "max": 0.701931
+          },
+          "evaluate": {
+            "median": 1.593836,
+            "min": 1.345965,
+            "max": 1.680454
+          },
+          "client": {
+            "median": 290.696081,
+            "min": 236.444688,
+            "max": 306.316839
+          }
+        },
+        "timed_runs": 25,
+        "python_peak_memory_bytes": 1491040
+      }
+    ]
+  }
+}

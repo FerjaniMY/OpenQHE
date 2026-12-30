@@ -8,9 +8,11 @@ the current direction.
 
 ## Getting started
 
-Follow the [installation instructions](README.md#install), then run:
+Follow the [installation instructions](README.md#install), then add the development
+tools and run the checks:
 
 ```sh
+python -m pip install -e '.[dev]'
 python examples/bell_state.py
 python -m pytest
 ruff check .

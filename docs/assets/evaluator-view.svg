@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-labelledby="t d" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Outcome probabilities seen by the client and the evaluator</title>
+<desc id="d">Before encryption: 00 100%, 01 0%, 10 0%, 11 0%. What the evaluator holds: 00 25%, 01 25%, 10 25%, 11 25%. After decryption: 00 50%, 01 0%, 10 0%, 11 50%.</desc>
+<rect x="1" y="1" width="958" height="318" rx="14" fill="#fff" stroke="#d0d7de"/>
+<text x="30" y="40" font-size="18" font-weight="600" fill="#1f2328">Before encryption</text><text x="30" y="63" font-size="14" fill="#59636e">the client's |00⟩ input</text>
+<path d="M30 270H300" stroke="#8c959f"/>
+<path d="M41 270V114.0q0-4 4-4h42q4 0 4 4V270z" fill="#0d9488"/>
+<text x="66" y="102.0" font-size="14" text-anchor="middle" fill="#1f2328">100%</text><text x="66" y="292" font-size="14" text-anchor="middle" fill="#59636e">00</text>
+<text x="132" y="262.0" font-size="14" text-anchor="middle" fill="#1f2328">0%</text><text x="132" y="292" font-size="14" text-anchor="middle" fill="#59636e">01</text>
+<text x="198" y="262.0" font-size="14" text-anchor="middle" fill="#1f2328">0%</text><text x="198" y="292" font-size="14" text-anchor="middle" fill="#59636e">10</text>
+<text x="264" y="262.0" font-size="14" text-anchor="middle" fill="#1f2328">0%</text><text x="264" y="292" font-size="14" text-anchor="middle" fill="#59636e">11</text>
+<text x="340" y="40" font-size="18" font-weight="600" fill="#1f2328">What the evaluator holds</text><text x="340" y="63" font-size="14" fill="#59636e">averaged over all 16 keys</text>
+<path d="M340 270H610" stroke="#8c959f"/>
+<path d="M351 270V234.0q0-4 4-4h42q4 0 4 4V270z" fill="#7c6cf0"/>
+<text x="376" y="222.0" font-size="14" text-anchor="middle" fill="#1f2328">25%</text><text x="376" y="292" font-size="14" text-anchor="middle" fill="#59636e">00</text>
+<path d="M417 270V234.0q0-4 4-4h42q4 0 4 4V270z" fill="#7c6cf0"/>
+<text x="442" y="222.0" font-size="14" text-anchor="middle" fill="#1f2328">25%</text><text x="442" y="292" font-size="14" text-anchor="middle" fill="#59636e">01</text>
+<path d="M483 270V234.0q0-4 4-4h42q4 0 4 4V270z" fill="#7c6cf0"/>
+<text x="508" y="222.0" font-size="14" text-anchor="middle" fill="#1f2328">25%</text><text x="508" y="292" font-size="14" text-anchor="middle" fill="#59636e">10</text>
+<path d="M549 270V234.0q0-4 4-4h42q4 0 4 4V270z" fill="#7c6cf0"/>
+<text x="574" y="222.0" font-size="14" text-anchor="middle" fill="#1f2328">25%</text><text x="574" y="292" font-size="14" text-anchor="middle" fill="#59636e">11</text>
+<text x="650" y="40" font-size="18" font-weight="600" fill="#1f2328">After decryption</text><text x="650" y="63" font-size="14" fill="#59636e">the Bell state, exactly</text>
+<path d="M650 270H920" stroke="#8c959f"/>
+<path d="M661 270V194.0q0-4 4-4h42q4 0 4 4V270z" fill="#0d9488"/>
+<text x="686" y="182.0" font-size="14" text-anchor="middle" fill="#1f2328">50%</text><text x="686" y="292" font-size="14" text-anchor="middle" fill="#59636e">00</text>
+<text x="752" y="262.0" font-size="14" text-anchor="middle" fill="#1f2328">0%</text><text x="752" y="292" font-size="14" text-anchor="middle" fill="#59636e">01</text>
+<text x="818" y="262.0" font-size="14" text-anchor="middle" fill="#1f2328">0%</text><text x="818" y="292" font-size="14" text-anchor="middle" fill="#59636e">10</text>
+<path d="M859 270V194.0q0-4 4-4h42q4 0 4 4V270z" fill="#0d9488"/>
+<text x="884" y="182.0" font-size="14" text-anchor="middle" fill="#1f2328">50%</text><text x="884" y="292" font-size="14" text-anchor="middle" fill="#59636e">11</text>
+</svg>

@@ -1,32 +1,50 @@
-# OpenQHE
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="OpenQHE: compute on quantum data without seeing it" width="100%">
+</p>
 
-A Python research SDK for **quantum homomorphic encryption**, building on the
-[QuHE prototype](https://github.com/FerjaniMY/QuHE).
+<p align="center">
+  <a href="https://github.com/FerjaniMY/OpenQHE/actions/workflows/ci.yml"><img src="https://github.com/FerjaniMY/OpenQHE/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-3776ab" alt="Python 3.10 or newer">
+  <img src="https://img.shields.io/badge/Qiskit-2.x-6929c4" alt="Qiskit 2.x">
+  <img src="https://img.shields.io/badge/status-pre--alpha-e67e22" alt="Status: pre-alpha">
+</p>
 
-The first milestone implements quantum one-time-pad (QOTP) encryption and
-homomorphic evaluation of Clifford circuits in a local Qiskit statevector
-simulator. It provides a tested **encrypt → evaluate → decrypt** workflow and
-keeps client keys separate from the evaluator API.
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#encrypt-evaluate-decrypt">Quickstart</a> ·
+  <a href="docs/how-it-works.md">How it works</a> ·
+  <a href="docs/README.md">Documentation</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-**Status: research / pre-alpha.** This is not yet a fully homomorphic scheme.
-T gates, arbitrary rotations, measurements during evaluation, and hardware
-execution are not supported. Sending simulator amplitudes to a remote server
-does not provide the privacy guarantee of transmitting an actual encrypted
-quantum state. Read the [security model](docs/security-model.md) before use.
+OpenQHE is a Python library for **quantum homomorphic encryption**: one party
+encrypts a quantum state, another runs a circuit on it without the key, and the
+first decrypts the result. It is built on [Qiskit](https://github.com/Qiskit/qiskit)
+and made for learning, checking, and comparing published protocols.
+
+> [!IMPORTANT]
+> OpenQHE is a local research simulator, and it runs **Clifford circuits only**.
+> It is not fully homomorphic encryption, and it does not protect real data. A
+> statevector sent to a server can simply be read. See the
+> [security model](docs/security-model.md).
 
 ## Install
 
-Requires Python 3.10 or newer. From a checkout of this repository:
+You need Python 3.10 or newer. There is no PyPI release yet, so install from a
+checkout:
 
 ```sh
+git clone https://github.com/FerjaniMY/OpenQHE.git
+cd OpenQHE
 python -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[dev]'
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python -m pip install -e .
+python examples/bell_state.py
 ```
 
-No PyPI release is assumed. The import name is `openqhe`.
-
 ## Encrypt, evaluate, decrypt
+
+Make a Bell state on qubits that the evaluator cannot read:
 
 ```python
 from qiskit import QuantumCircuit
@@ -34,140 +52,100 @@ from qiskit.quantum_info import Statevector
 
 from openqhe import decrypt, encrypt, evaluate, generate_key, update_key
 
-# Client: prepare a state and encrypt it with a fresh secret key.
+circuit = QuantumCircuit(2)  # public: both sides know the circuit
+circuit.h(0)
+circuit.cx(0, 1)
+
+# Client: encrypt with a fresh key.
 plaintext = Statevector.from_label("00")
-key = generate_key(plaintext.num_qubits)
+key = generate_key(2)
 encrypted = encrypt(plaintext, key)
 
-# Public computation: create an entangled Bell state.
-computation = QuantumCircuit(2)
-computation.h(0)
-computation.cx(0, 1)
+# Evaluator: run the circuit. There is no key argument.
+evaluated = evaluate(encrypted, circuit)
 
-# Evaluator: receives no key.
-evaluated = evaluate(encrypted, computation)
+# Client: update the key for the same circuit, then decrypt.
+result = decrypt(evaluated, update_key(key, circuit))
 
-# Client: track the public computation and decrypt the returned state.
-output_key = update_key(key, computation)
-decrypted = decrypt(evaluated, output_key)
-
-assert decrypted.equiv(plaintext.evolve(computation))
-print(decrypted.probabilities_dict())  # approximately {'00': 0.5, '11': 0.5}
+assert result.equiv(plaintext.evolve(circuit))
 ```
 
-Run the complete example with `python examples/bell_state.py`.
+The result is the full quantum state, with its phases and entanglement.
 
-### Choose a protocol family and method
-
-```python
-from openqhe import QHEContext, list_protocols
-
-ctx = QHEContext(family="qotp", method="clifford")
-key = ctx.keygen(plaintext.num_qubits)
-encrypted = ctx.encrypt(plaintext, key)
-evaluated = ctx.evaluate(encrypted, computation)
-decrypted = ctx.decrypt(evaluated, ctx.update_key(key, computation))
-
-for protocol in list_protocols():
-    print(protocol.family.value, protocol.method, protocol.status.value)
+```mermaid
+sequenceDiagram
+    participant C as Client (holds the key)
+    participant E as Evaluator (no key)
+    C->>C: generate_key, encrypt
+    C->>E: encrypted state + public circuit
+    E->>E: evaluate
+    E->>C: evaluated state
+    C->>C: update_key, decrypt
 ```
 
-The [literature review and family catalog](docs/qhe-families.md) distinguishes
-QOTP, deferred teleportation, classical-FHE-assisted, quantum-code-based,
-restricted-model, and continuous-variable constructions. These are SDK groupings
-of overlapping techniques, not a universal taxonomy.
+## What the evaluator sees
 
-Only `qotp` / `clifford` is executable in the installed SDK. Other selections
-raise explicit errors: the Liang deferred experiment is `research_only`, while
-complete GT/VGT, EPR/AUX, DSS, and other catalog methods are `not_implemented`.
-Existing functional calls remain QOTP/Clifford operations.
+Averaged over the secret keys, the evaluator's qubits are completely random,
+whatever the input was. The client still recovers the exact answer.
+
+<p align="center">
+  <img src="docs/assets/evaluator-view.svg" alt="Outcome probabilities for the example above. Before encryption: 00 at 100%. Evaluator, averaged over all keys: 25% for each outcome. After decryption: 00 and 11 at 50% each." width="100%">
+</p>
+
+[How it works](docs/how-it-works.md) checks this for one qubit in a few lines of
+Python and explains why it is true.
+
+## What works today
+
+| | Status |
+| --- | --- |
+| Clifford circuits: `id` `x` `y` `z` `h` `s` `sdg` `cx` `cz` `swap` | Supported |
+| Any normalized pure qubit state as input | Supported |
+| T and T† gates | [Research experiment](docs/protocols/liang-t-gates.md) in the source checkout; the library rejects them |
+| Broadbent–Jeffery, DSS, Mahadev, Brakerski, and other schemes | [Catalogued with references](docs/qhe-families.md), not implemented |
+| Arbitrary rotations, mid-circuit measurement, noise, hardware | Not supported |
+
+Unsupported gates raise an error before anything runs. List every catalogued
+protocol and its status with:
 
 ```sh
 python examples/select_protocol.py --list
-python examples/select_protocol.py --family qotp --method clifford
 ```
 
-### Supported evaluation gates
+The tests compare results with independent plaintext simulation, for every key
+of each supported gate and for random multi-gate circuits.
 
-| Gates | Client key update |
+## Documentation
+
+| I want to… | Read |
 | --- | --- |
-| `id`, `x`, `y`, `z` | Masks unchanged, up to global phase |
-| `h` | Exchange X and Z masks |
-| `s`, `sdg` | XOR the X mask into the Z mask |
-| `cx`, `cz` | Propagate masks between the specified qubits |
-| `swap` | Exchange both masks between the specified qubits |
-| `barrier` | No effect |
+| Run my own circuit | [Getting started](docs/getting-started.md) |
+| Understand the idea, with runnable code | [How it works](docs/how-it-works.md) |
+| Look up a function, rule, or error | [API and conventions](docs/architecture.md) |
+| Know what is and isn't protected | [Security model](docs/security-model.md) |
+| Compare protocols from the literature | [Protocol families](docs/qhe-families.md) |
+| Get a quick answer or a definition | [FAQ and glossary](docs/faq.md) |
+| See what comes next | [Roadmap](docs/roadmap.md) |
 
-The API accepts these concrete Qiskit instructions. Composite or custom gates
-must be decomposed into this vocabulary first; even a Clifford rotation such as
-`rx(pi / 2)` is rejected in rotation form. The entire circuit is validated before
-evaluation or key updates. Unsupported operations raise `UnsupportedOperationError`.
-Arbitrary normalized pure qubit states are accepted as plaintexts.
+## Contributing
 
-Key masks use qubit-index order: `key.x[0]` belongs to qubit 0. Qiskit displays
-bitstrings with qubit 0 on the **right**. Decryption returns a `Statevector`,
-preserving the quantum state rather than selecting a measurement outcome.
+Bug reports, clearer explanations, tests, and implementations of published
+protocols are all useful. [CONTRIBUTING.md](CONTRIBUTING.md) covers the setup and
+the evidence a protocol needs. Questions and ideas can go in
+[Issues](https://github.com/FerjaniMY/OpenQHE/issues).
 
-## Development
+## Citing
 
-```sh
-python -m pytest
-ruff check .
-ruff format --check .
-python -m build
-```
-
-Tests cover all keys for individual supported gates, random multi-gate circuits,
-nonadjacent two-qubit gates, sequential evaluation, input validation, and the
-QOTP maximally mixed ensemble identity. CI runs the suite on Python 3.10, 3.12,
-and 3.13. Statevector memory grows exponentially with the number of qubits;
-examples and tests intentionally use small systems.
-
-- [API and scheme conventions](docs/architecture.md)
-- [Security model and limitations](docs/security-model.md)
-- [QuHE assessment and migration](docs/quhe-assessment.md)
-- [Development roadmap](docs/roadmap.md)
-- [SDK blueprint inspired by OpenFHE](docs/sdk-blueprint.md)
-- [Contributing](CONTRIBUTING.md)
-
-## SDK direction
-
-OpenQHE takes inspiration from OpenFHE's consistent cryptographic interfaces,
-scheme-specific configuration, runnable examples, and research-software practices.
-The SDK now provides a public family/method context and literature catalog.
-Structured circuit analysis and distinct interfaces for non-Clifford protocols
-are next steps.
-The [blueprint](docs/sdk-blueprint.md) distinguishes proposed features from
-current capabilities. OpenQHE remains dedicated to QHE; it is an independent
-project.
-
-Software citation metadata is provided in [CITATION.cff](CITATION.cff). Also cite
-the particular protocol used and record the tested commit or release. The
-project does not yet have a published release or software DOI.
-
-## Non-Clifford research
-
-The source checkout includes a separate reference experiment for **T and T†**
-using Liang's deferred teleportation construction. It retains the full quantum
-state and checks every measurement branch, including repeated gates and
-entangled inputs. Read the [protocol selection and specification](docs/protocols/liang-t-gates.md)
-for the exact circuit, key rules, comparisons, and resource costs.
-
-```sh
-python -m pytest tests/test_liang_reference.py
-python -m research.validate_liang --output research/results/liang-validation.json
-```
-
-This research code is not included in the installed wheel. The supported
-`openqhe.evaluate` API still rejects T/T†. The reference requires a quantum-capable
-client and Bell pairs, and its client key processing replays the public circuit;
-it is not a complete GT/VGT implementation or compact fully homomorphic scheme.
+Use [CITATION.cff](CITATION.cff), or GitHub's "Cite this repository" button. Please
+also cite the paper behind the protocol you used, and record the commit, because
+there is no numbered release yet.
 
 ## Origins and licensing
 
-OpenQHE builds on the research direction of QuHE by Mohamed Yassine Ferjani.
-The implementation here is newly written; it does not copy the prototype's
-experimental T-gate routines. Neither repository had a declared license at
-the start of this milestone. Choosing and adding an open-source license is
-required before an open-source release; public repository visibility alone
-does not grant an open-source license.
+OpenQHE is a new implementation that continues the research direction of the
+[QuHE prototype](https://github.com/FerjaniMY/QuHE) by Mohamed Yassine Ferjani.
+[OpenFHE](https://github.com/openfheorg/openfhe-development) inspired its interface
+style; the two projects are independent.
+
+**No license has been chosen yet.** The code is public to read, but that alone does
+not grant permission to reuse or redistribute it.
